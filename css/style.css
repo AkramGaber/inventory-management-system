@@ -1,0 +1,20 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  min-height: 100vh;
+}
+.main-bg {
+  background-color: #212529;
+}
+.nav-item .nav-link {
+  color: #a0a1a3;
+}
+.nav-item .nav-link:hover,
+.nav-item .nav-link:focus,
+.active {
+  background-color: #373b3e !important;
+  color: #ffff !important;
+}
