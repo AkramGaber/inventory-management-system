@@ -28,7 +28,7 @@ const DB = {
 
     updateCategory(id, updates) {
         const list = this.getCategories().map(category => {
-            category.id === id ? { ...category, ...updates } : category;
+            return category.id === id ? { ...category, ...updates } : category;
         });
         this.saveCategories(list);
     }, 
@@ -55,7 +55,7 @@ const DB = {
 
     updateSupplier(id, updates) {
         const list = this.getSuppliers().map(supplier => {
-            supplier.id === id ? { ...supplier, ...updates } : supplier;
+            return supplier.id === id ? { ...supplier, ...updates } : supplier;
         });
         this.saveSuppliers(list);
     }, 
@@ -82,7 +82,7 @@ const DB = {
 
     updateProduct(id, updates) {
         const list = this.getProducts().map(product => {
-            product.id === id ? { ...product, ...updates, updatedAt: new Date().toISOString() } : product;
+            return product.id === id ? { ...product, ...updates, updatedAt: new Date().toISOString() } : product;
         });
         this.saveProducts(list);
     },
@@ -109,7 +109,7 @@ const DB = {
 
     updateOrder(id, updates) {
         const list = this.getOrders().map(order => {
-            order.id === id ? { ...order, ...updates } : order;
+            return order.id === id ? { ...order, ...updates } : order;
         });
         this.saveOrders(list);
     },
