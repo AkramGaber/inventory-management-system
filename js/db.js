@@ -670,3 +670,5 @@ const DB = {
     console.warn("ALL IMS DATA deleted from the localStorage!");
   },
 };
+
+export default DB;
