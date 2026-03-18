@@ -6,13 +6,12 @@ let dialog = document.querySelector("dialog");
 let submitNewSupplier = document.querySelector(".submit-new-supplier");
 let closeDialogButton = document.querySelector(".btn-close");
 let cancelbtn = document.querySelector(".cancel-btn");
-
+let suppliersTable = document.querySelector("tbody");
 // db.seed();
 
 function renderSuppliers() {
   let suppliers = db.getSuppliers();
-  let suppliersTable = document.querySelector("tbody");
-
+  suppliersTable.innerHTML = "";
   if (suppliers && suppliers.length > 0) {
     suppliers.forEach((supplier) => {
       const html = `
@@ -101,23 +100,82 @@ submitNewSupplier.addEventListener("click", () => {
     utils.showToast(errors[0], "error");
     return;
   }
-  db.addSupplier({
-    id: utils.generateNextId(db.getSuppliers(), "sup"),
-    name,
-    contact,
-    email,
-    phone,
-    address,
-    createdAt: utils.formatDate(Date.now())
-  });
-  document.querySelector("tbody").innerHTML = "";
+
+  if (dialog.dataset.mode === "edit") {
+    db.updateSupplier(dialog.dataset.editId, {
+      name,
+      contact,
+      email,
+      phone,
+      address,
+    });
+    utils.showToast("Supplier was updated successfully");
+  } else {
+    db.addSupplier({
+      id: utils.generateNextId(db.getSuppliers(), "sup"),
+      name,
+      contact,
+      email,
+      phone,
+      address,
+      createdAt: utils.formatDate(Date.now()),
+    });
+    utils.showToast("Supplier was added successfully");
+  }
+
   renderSuppliers();
   closeDialog();
 });
 
 addSupplierbtn.addEventListener("click", () => {
-  dialog.showModal();
+  openDialog("add");
 });
+
+/// edit supplier
+suppliersTable.addEventListener("click", (e) => {
+  if (e.target.classList.contains("fa-pen-to-square")) {
+    const supplierId = e.target.parentElement.closest("tr").id;
+    let supplier = getSupplierById(supplierId);
+    openDialog("edit", supplier);
+  } else if (e.target.classList.contains("fa-trash-can")) {
+    const supplierId = e.target.parentElement.closest("tr").id;
+    let supplier = getSupplierById(supplierId);
+    if (utils.confirmDelete(supplier.name)) {
+      db.deleteSupplier(supplierId);
+      renderSuppliers();
+      utils.showToast("Supplier was deleted successfully");
+    }
+  }
+});
+
+function openDialog(mode, supplier = null) {
+  const title = dialog.querySelector("h5");
+  const submitBtn = dialog.querySelector(".submit-new-supplier");
+
+  if (mode === "edit") {
+    title.textContent = "Edit Supplier";
+    submitBtn.textContent = "Save Changes";
+    const name = document.querySelector("#supplier-name");
+    const contact = document.querySelector("#contact-person");
+    const email = document.querySelector("#supplier-email");
+    const phone = document.querySelector("#supplier-phone");
+    const address = document.querySelector("#supplier-address");
+
+    name.value = supplier.name;
+    contact.value = supplier.contact;
+    email.value = supplier.email;
+    phone.value = supplier.phone;
+    address.value = supplier.address;
+
+    dialog.dataset.mode = "edit";
+    dialog.dataset.editId = supplier.id;
+  } else {
+    title.textContent = "Add New Supplier";
+    submitBtn.textContent = "Add Supplier";
+    dialog.dataset.mode = "add";
+  }
+  dialog.showModal();
+}
 
 cancelbtn.addEventListener("click", () => {
   closeDialog();
@@ -131,4 +189,16 @@ closeDialogButton.addEventListener("click", () => {
 function closeDialog() {
   dialog.close();
   document.querySelector("dialog form").reset();
+}
+
+// get supplier by id || helper
+function getSupplierById(id) {
+  let suppliers = db.getSuppliers();
+  let supplier = suppliers.find((supplier) => supplier.id === id);
+
+  if (!supplier) {
+    throw new Error("Supplier not found");
+  }
+
+  return supplier;
 }
