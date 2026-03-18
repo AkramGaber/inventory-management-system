@@ -114,3 +114,13 @@ const logAction = (action, message) => {
 
     DB.addLog(newLog);
 }
+
+export default {
+    generateUniqueId,
+    generateNextId,
+    formatDate,
+    formatCurrency,
+    confirmDelete,
+    logAction,
+    showToast
+}
