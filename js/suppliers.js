@@ -7,10 +7,10 @@ let submitNewSupplier = document.querySelector(".submit-new-supplier");
 let closeDialogButton = document.querySelector(".btn-close");
 let cancelbtn = document.querySelector(".cancel-btn");
 let suppliersTable = document.querySelector("tbody");
-// db.seed();
+db.seed();
 
-function renderSuppliers() {
-  let suppliers = db.getSuppliers();
+function renderSuppliers(suppliers) {
+  //let suppliers = db.getSuppliers();
   suppliersTable.innerHTML = "";
   if (suppliers && suppliers.length > 0) {
     suppliers.forEach((supplier) => {
@@ -45,7 +45,7 @@ function renderSuppliers() {
 }
 
 window.addEventListener("load", () => {
-  renderSuppliers();
+  renderSuppliers(db.getSuppliers());
 });
 
 function validateSupplierForm(name, contact, email, phone, address) {
@@ -123,7 +123,7 @@ submitNewSupplier.addEventListener("click", () => {
     utils.showToast("Supplier was added successfully");
   }
 
-  renderSuppliers();
+  refreshTable();
   closeDialog();
 });
 
@@ -140,9 +140,9 @@ suppliersTable.addEventListener("click", (e) => {
   } else if (e.target.classList.contains("fa-trash-can")) {
     const supplierId = e.target.parentElement.closest("tr").id;
     let supplier = getSupplierById(supplierId);
-    if (utils.confirmDelete(supplier.name)) {
+    if (utils.confirmDelete(supplier.name)) {  
       db.deleteSupplier(supplierId);
-      renderSuppliers();
+      refreshTable();
       utils.showToast("Supplier was deleted successfully");
     }
   }
@@ -170,11 +170,43 @@ function openDialog(mode, supplier = null) {
     dialog.dataset.mode = "edit";
     dialog.dataset.editId = supplier.id;
   } else {
+    document.querySelector("dialog form").reset();
     title.textContent = "Add New Supplier";
     submitBtn.textContent = "Add Supplier";
     dialog.dataset.mode = "add";
   }
   dialog.showModal();
+}
+
+let searchBox = document.querySelector(".search");
+searchBox.addEventListener("input", () => {
+    search(searchBox.value.trim());
+});
+
+function search(value) {
+  let suppliers = db.getSuppliers();
+  let filterdSuppliers = [];
+
+  suppliers.forEach((supplier) => {
+    for(let key of Object.keys(supplier)){
+         if( key !== "id" && key !== "createdAt" && supplier[key].toLowerCase().includes(value.toLowerCase())){
+        filterdSuppliers.push(supplier);
+        break;
+      }    
+    }
+  });
+
+  renderSuppliers(filterdSuppliers);
+}
+
+
+function refreshTable() {
+    const searchValue = document.querySelector(".search").value;
+    if (searchValue.trim()) {
+        search(searchValue);
+    } else {
+        renderSuppliers(db.getSuppliers());
+    }
 }
 
 cancelbtn.addEventListener("click", () => {
