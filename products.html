@@ -163,6 +163,9 @@
       .add-prod-dialog:hover {
         background-color: #ea580c;
       }
+      .data-rows {
+        min-height: 300px;
+      }
     </style>
   </head>
   <body>
@@ -343,18 +346,19 @@
                   />
                 </div>
 
-                <select class="filter-select">
-                  <option>Category: All</option>
-                  <option>Electronic</option>
+                <select class="filter-select-cat">
+                  <option value="all">Category: All</option>
+                  <!-- <option>Electronic</option>
                   <option>Office Supplies</option>
                   <option>Furniture</option>
-                  <option>Networking</option>
+                  <option>Networking</option> -->
                 </select>
 
-                <select class="filter-select">
-                  <option>Status: All</option>
+                <select class="filter-select-status">
+                  <option value="all">Status: All</option>
                   <option id="inS">In Stock</option>
                   <option id="outS">Out of Stock</option>
+                  <option id="outS">Low Stock</option>
                 </select>
               </div>
             </div>
@@ -374,7 +378,6 @@
               <p id="pagination-results">results</p>
               <ul id="pagination-btns">
                 <li><button id="previous-btn">PREVIOUS</button></li>
-                <li><button class="pagination-btn">1</button></li>
                 <li><button id="next-btn">NEXT</button></li>
               </ul>
             </div>

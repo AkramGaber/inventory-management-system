@@ -1,6 +1,9 @@
 import DB from "./db.js";
 import { generateUniqueId } from "./utils.js";
+let filtCat = document.querySelector(".filter-select-cat");
+let filtStat = document.querySelector(".filter-select-status");
 let products = [];
+let filteredProducts = [];
 let suppliers = [];
 let categories = [];
 let currPage = 1;
@@ -38,6 +41,7 @@ const populate = () => {
     DB.seed();
   }
   products = DB.getProducts();
+  filteredProducts = [...products];
   suppliers = DB.getSuppliers();
   categories = DB.getCategories();
   ///////////////
@@ -66,6 +70,7 @@ const populate = () => {
     option.value = cat.name;
     option.textContent = cat.name;
     selectCat.appendChild(option);
+    filtCat.appendChild(option);
   });
 
   suppliers.forEach((supp) => {
@@ -92,9 +97,9 @@ document.querySelector(".add-prod-dialog").addEventListener("click", (e) => {
   }
   let price = document.getElementById("dialog-price");
   let category = document.getElementById("dialog-select-cat");
-  let catId = getCategoryId(category.value);
+
   let supplier = document.getElementById("dialog-select-supp");
-  let suppId = getSupplierId(supplier.value);
+
   let quantity = document.getElementById("dialog-quantity");
   let reorder = document.getElementById("dialog-reorder");
 
@@ -108,7 +113,8 @@ document.querySelector(".add-prod-dialog").addEventListener("click", (e) => {
     alert("Please fill all fields");
     return;
   }
-
+  let catId = getCategoryId(category.value);
+  let suppId = getSupplierId(supplier.value);
   let now = new Date();
 
   let newProd = {
@@ -137,10 +143,13 @@ document.querySelector(".add-prod-dialog").addEventListener("click", (e) => {
 });
 
 let renderProducts = (products) => {
+  let start = (currPage - 1) * itemsPerPage;
+  let end = start + itemsPerPage;
+  let pageProducts = products.slice(start, end);
   let div = document.querySelector(".datarows");
   div.innerHTML = "";
 
-  products.forEach((prod) => {
+  pageProducts.forEach((prod) => {
     const status = getProductStatus(prod);
     let html = `<div class="data row align-items-center text-center">
               <p class="col">${prod.sku}</p>
@@ -160,4 +169,78 @@ let renderProducts = (products) => {
             </div>`;
     div.insertAdjacentHTML("beforeend", html);
   });
+  renderPagination(products);
 };
+///////////////////////
+const searchBox = document.querySelector(".search-input");
+searchBox.addEventListener("keyup", (e) => {
+  let arr = products;
+  if (filtCat.value) {
+    arr = filteredProducts;
+  }
+  filteredProducts = arr.filter((prod) => {
+    if (
+      prod.sku.toLowerCase().includes(searchBox.value.toLowerCase()) ||
+      prod.name.toLowerCase().includes(searchBox.value.toLowerCase()) ||
+      getCategory(prod.categoryId).name.includes(searchBox.value.toLowerCase())
+    ) {
+      return prod;
+    }
+  });
+  renderProducts(filteredProducts);
+});
+////////////////////////
+filtCat.addEventListener("change", (e) => {
+  if (e.target.value === "all") {
+    renderProducts(products);
+    return;
+  }
+  // console.log(e.target.value);
+
+  filteredProducts = products.filter((prod) => {
+    return getCategory(prod.categoryId).name === e.target.value;
+  });
+  renderProducts(filteredProducts);
+});
+//////////////////////
+filtStat.addEventListener("change", (e) => {
+  if (e.target.value === "all") {
+    renderProducts(products);
+    return;
+  }
+  filteredProducts = products.filter((prod) => {
+    return getProductStatus(prod) === e.target.value;
+  });
+  renderProducts(filteredProducts);
+});
+//////////////////////////////////
+const renderPagination = (products) => {
+  let totalPages = Math.ceil(products.length / itemsPerPage);
+  let start = (currPage - 1) * itemsPerPage + 1;
+  let end = Math.min(currPage * itemsPerPage, products.length);
+
+  document.getElementById("pagination-results").textContent =
+    `Showing ${start}-${end} of ${products.length} results`;
+
+  if (currPage === 1) {
+    document.getElementById("previous-btn").disabled = true;
+  } else document.getElementById("previous-btn").disabled = false;
+
+  if (currPage === totalPages) {
+    document.getElementById("next-btn").disabled = true;
+  } else document.getElementById("next-btn").disabled = false;
+};
+document.getElementById("previous-btn").addEventListener("click", () => {
+  if (currPage > 1) {
+    currPage--;
+    renderProducts(filteredProducts);
+  }
+});
+
+document.getElementById("next-btn").addEventListener("click", () => {
+  const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+  if (currPage < totalPages) {
+    currPage++;
+    renderProducts(filteredProducts);
+  }
+});
