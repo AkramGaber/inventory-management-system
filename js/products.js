@@ -1,7 +1,11 @@
 import DB from "./db.js";
 import { generateUniqueId } from "./utils.js";
+///////
 let filtCat = document.querySelector(".filter-select-cat");
 let filtStat = document.querySelector(".filter-select-status");
+let editCat = document.getElementById("dialog-select-cat-edit");
+let editSupp = document.getElementById("dialog-select-supp-edit");
+//////////
 let products = [];
 let filteredProducts = [];
 let suppliers = [];
@@ -64,6 +68,9 @@ const populate = () => {
 
   selectCat.innerHTML = "<option>Select Category</option>";
   selectSupp.innerHTML = "<option>Select Supplier</option>";
+  filtCat.innerHTML = "<option value='all'>Category: All</option>";
+  editCat.innerHTML = "<option>Select Category</option>";
+  editSupp.innerHTML = "<option>Select Supplier</option>";
 
   categories.forEach((cat) => {
     const option = document.createElement("option");
@@ -71,6 +78,7 @@ const populate = () => {
     option.textContent = cat.name;
     selectCat.appendChild(option);
     filtCat.appendChild(option);
+    editCat.appendChild(option);
   });
 
   suppliers.forEach((supp) => {
@@ -78,6 +86,7 @@ const populate = () => {
     option.value = supp.name;
     option.textContent = supp.name;
     selectSupp.appendChild(option);
+    editSupp.appendChild(option);
   });
   ///////////////////////////
   renderProducts(products);
@@ -152,7 +161,7 @@ let renderProducts = (products) => {
   pageProducts.forEach((prod) => {
     const status = getProductStatus(prod);
     let html = `<div class="data row align-items-center text-center">
-              <p class="col">${prod.sku}</p>
+              <p class="col" id="data-sku">${prod.sku}</p>
               <p class="col">
                 <i
                   class="fa-regular fa-image"
@@ -165,10 +174,14 @@ let renderProducts = (products) => {
               <div class="col">
                 <p class="${getStatusClass(status)} btn rounded-pill">${status}</p>
               </div>
-              <p class="col"><i class="fa-solid fa-ellipsis-vertical"></i></p>
+              <div class="col">
+              <button id="edit">edit</butoon>
+              <button id="delete">delete</butoon>
+              </div>
             </div>`;
     div.insertAdjacentHTML("beforeend", html);
   });
+
   renderPagination(products);
 };
 ///////////////////////
@@ -243,4 +256,67 @@ document.getElementById("next-btn").addEventListener("click", () => {
     currPage++;
     renderProducts(filteredProducts);
   }
+});
+document.querySelector("body").addEventListener("click", (e) => {
+  if (!e.target.closest(".row")) return;
+  console.log(e.target.id);
+  console.log(e.target.closest(".row").querySelector("#data-sku"));
+
+  if (e.target.id === "edit") {
+    let sku = e.target.closest(".row").querySelector("#data-sku");
+    let product = products.find((prod) => prod.sku === sku.textContent);
+    console.log(product);
+    document.getElementById("editDialog").dataset.editId = product.id;
+
+    document.getElementById("editDialog").showModal();
+    document.getElementById("dialog-edit-name").value = product.name;
+    document.getElementById("dialog-edit-sku").value = product.sku;
+    document.getElementById("dialog-edit-price").value = product.price;
+
+    editCat.value = getCategory(product.categoryId).name;
+    editSupp.value = getSupplier(product.supplierId).name;
+    document.getElementById("dialog-quantity-edit").value = product.quantity;
+    document.getElementById("dialog-reorder-edit").value = product.reorderLevel;
+  }
+  if (e.target.id === "delete") {
+    let sku = e.target.closest(".row").querySelector("#data-sku");
+    let id = products.find((prod) => prod.sku === sku.textContent).id;
+    if (confirm("are you sure you want to delete this product?")) {
+      DB.deleteProduct(id);
+      populate();
+    }
+  }
+});
+document.querySelector(".edit-dialog").addEventListener("click", (e) => {
+  let id = document.getElementById("editDialog").dataset.editId;
+
+  let name = document.getElementById("dialog-edit-name").value;
+  let sku = document.getElementById("dialog-edit-sku").value;
+  let price = document.getElementById("dialog-edit-price").value;
+  let quantity = document.getElementById("dialog-quantity-edit").value;
+  let reorder = document.getElementById("dialog-reorder-edit").value;
+
+  if (
+    !name ||
+    !sku ||
+    !price ||
+    editCat.value === "Select Category" ||
+    editSupp.value === "Select Supplier"
+  ) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  DB.updateProduct(id, {
+    name,
+    sku,
+    price: Number(price),
+    quantity: Number(quantity),
+    reorderLevel: Number(reorder),
+    categoryId: getCategoryId(editCat.value),
+    supplierId: getSupplierId(editSupp.value),
+  });
+
+  populate();
+  editDialog.close();
 });
