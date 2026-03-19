@@ -154,13 +154,13 @@
         border-top: 1px solid #eee;
       }
 
-      .btn-orange {
+      .add-prod-dialog {
         background-color: #f97316;
         color: white;
         border-radius: 10px;
       }
 
-      .btn-orange:hover {
+      .add-prod-dialog:hover {
         background-color: #ea580c;
       }
     </style>
@@ -187,6 +187,7 @@
           <input
             type="text"
             class="form-control"
+            id="dialog-prod-name"
             placeholder="e.g. Ergonomic Keyboard"
           />
         </div>
@@ -194,51 +195,71 @@
         <div class="row mb-3">
           <div class="col">
             <label class="form-label">SKU</label>
-            <input type="text" class="form-control" placeholder="SKU-1002" />
+            <input
+              type="text"
+              class="form-control"
+              id="dialog-sku"
+              placeholder="SKU-1002"
+            />
           </div>
           <div class="col">
             <label class="form-label">Unit Price ($)</label>
-            <input type="number" class="form-control" placeholder="0.00" />
+            <input
+              type="number"
+              id="dialog-price"
+              class="form-control"
+              placeholder="0.00"
+            />
           </div>
         </div>
 
         <div class="mb-3">
           <label class="form-label">Category</label>
-          <select class="form-select">
+          <select class="form-select" id="dialog-select-cat">
             <option>Select Category</option>
-            <option>Electronic</option>
+            <!-- <option>Electronics</option>
             <option>Office Supplies</option>
             <option>Furniture</option>
-            <option>Networking</option>
+            <option>Networking</option> -->
           </select>
         </div>
 
         <div class="mb-3">
           <label class="form-label">Supplier</label>
-          <select class="form-select">
+          <select class="form-select" id="dialog-select-supp">
             <option>Select Supplier</option>
-            <option>TechWorld Ltd</option>
+            <!-- <option>TechWorld Ltd</option>
             <option>OfficeHub Egypt</option>
             <option>NetGear Arabia</option>
-            <option>FurniCo</option>
+            <option>FurniCo</option> -->
           </select>
         </div>
 
         <div class="row">
           <div class="col">
             <label class="form-label">Initial Quantity</label>
-            <input type="number" class="form-control" value="0" />
+            <input
+              type="number"
+              id="dialog-quantity"
+              class="form-control"
+              value="0"
+            />
           </div>
           <div class="col">
             <label class="form-label">Reorder Level</label>
-            <input type="number" class="form-control" value="10" />
+            <input
+              type="number"
+              id="dialog-reorder"
+              class="form-control"
+              value="10"
+            />
           </div>
         </div>
       </div>
 
       <div class="dialog-footer d-felx justify-content-between">
         <button class="btn btn-light" onclick="dialog.close()">Cancel</button>
-        <button class="btn btn-orange">Add Product</button>
+        <button class="btn add-prod-dialog">Add Product</button>
       </div>
     </dialog>
     <!-- //////////////////////////// -->
@@ -346,74 +367,9 @@
               <p class="col">STATUS</p>
               <p class="col">ACTION</p>
             </div>
-            <div class="data row align-items-center text-center">
-              <p class="col">ELEC-001</p>
-              <p class="col">
-                <i
-                  class="fa-regular fa-image"
-                  style="color: rgb(228, 181, 24)"
-                ></i>
-                Wireless Mouse
-              </p>
-              <p class="col">Electronics</p>
-              <p class="col">142 units</p>
-              <div class="col">
-                <p class="btn rounded-pill">In Stock</p>
-              </div>
-              <p class="col"><i class="fa-solid fa-ellipsis-vertical"></i></p>
+            <div class="datarows">
+              <!-- /////////////////// -->
             </div>
-
-            <div class="data row align-items-center text-center">
-              <p class="col">ELEC-001</p>
-              <p class="col">
-                <i
-                  class="fa-regular fa-image"
-                  style="color: rgb(228, 181, 24)"
-                ></i>
-                Wireless Mouse
-              </p>
-              <p class="col">Electronics</p>
-              <p class="col">142 units</p>
-              <div class="col">
-                <p class="istock btn rounded-pill">In Stock</p>
-              </div>
-              <p class="col"><i class="fa-solid fa-ellipsis-vertical"></i></p>
-            </div>
-
-            <div class="data row align-items-center text-center">
-              <p class="col">ELEC-001</p>
-              <p class="col">
-                <i
-                  class="fa-regular fa-image"
-                  style="color: rgb(228, 181, 24)"
-                ></i>
-                Wireless Mouse
-              </p>
-              <p class="col">Electronics</p>
-              <p class="col">142 units</p>
-              <div class="col">
-                <p class="lstock btn rounded-pill">Low Stock</p>
-              </div>
-              <p class="col"><i class="fa-solid fa-ellipsis-vertical"></i></p>
-            </div>
-
-            <div class="data row align-items-center text-center">
-              <p class="col">ELEC-001</p>
-              <p class="col">
-                <i
-                  class="fa-regular fa-image"
-                  style="color: rgb(228, 181, 24)"
-                ></i>
-                Wireless Mouse
-              </p>
-              <p class="col">Electronics</p>
-              <p class="col">142 units</p>
-              <div class="col">
-                <p class="ostock btn rounded-pill">Out of Stock</p>
-              </div>
-              <p class="col"><i class="fa-solid fa-ellipsis-vertical"></i></p>
-            </div>
-
             <div class="data-footer d-flex justify-content-between">
               <p id="pagination-results">results</p>
               <ul id="pagination-btns">
@@ -434,5 +390,6 @@
     <script>
       const dialog = document.getElementById("productDialog");
     </script>
+    <script src="./js/products.js" type="module"></script>
   </body>
 </html>
