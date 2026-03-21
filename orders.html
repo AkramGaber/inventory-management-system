@@ -29,6 +29,7 @@
           <div class="d-flex justify-content-between align-items-center mb-4">
             <h1>Purchase Orders</h1>
             <button
+              id="createBtn"
               type="button"
               class="btn btn-primary"
               data-bs-toggle="modal"
@@ -73,18 +74,20 @@
         <div class="modal-content">
           <div class="modal-header">
             <div class="modal-title h4">Create Purchase Order</div>
-            <button type="button" class="btn-close" aria-label="Close"></button>
+            <button
+              type="button"
+              data-bs-dismiss="modal"
+              class="btn-close"
+              aria-label="Close"
+            ></button>
           </div>
           <!--*====================Start of the form=======================*-->
           <form class="">
             <div class="modal-body">
               <div class="mb-3">
                 <label class="form-label">Supplier *</label
-                ><select required="" class="form-select">
-                  <option value="">Select Supplier</option>
+                ><select id="supplierSelect" required="" class="form-select">
                   <!-- todo: Suppliers should be rendered based on db.js -->
-                  <option value="1">Tech Distributors Inc.</option>
-                  <option value="2">Office Pro Supplies</option>
                 </select>
               </div>
               <div class="row">
@@ -119,12 +122,8 @@
                 <div class="col-md-5">
                   <div class="mb-3">
                     <label class="form-label">Product</label
-                    ><select class="form-select">
+                    ><select id="productSelect" class="form-select">
                       <!-- todo: Rendered based on products in db.js -->
-                      <option value="">Select Product</option>
-                      <option value="1">Wireless Mouse</option>
-                      <option value="2">Office Desk</option>
-                      <option value="3">Notebook Pack</option>
                     </select>
                   </div>
                 </div>
@@ -217,5 +216,6 @@
       crossorigin="anonymous"
     ></script>
     <script src="/js/navbar.js"></script>
+    <script src="/js/orders.js" type="module"></script>
   </body>
 </html>
