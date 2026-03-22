@@ -1,13 +1,134 @@
-* {
+:root {
+  /* Brand / primary */
+  --color-primary:  #f97316;
+  --color-primary-hover: #ea6c0a;
+  --color-primary-light: #fff4ed;
+  --color-primary-muted: #fed7aa;
+
+  /* Side NavBar */
+  --color-sidebar-bg: #0f172a;
+  --color-sidebar-surface: #1e293b;
+  --color-sidebar-active: #f97316;
+  --color-sidebar-text: #94a3b8;
+  --color-sidebar-text-active: #ffffff;
+  --color-sidebar-icon: #64748b;
+  --color-sidebar-border: #1e293b;
+  --color-sidebar-logo-bg: #f97316;
+  --color-sidebar-width: 220px;
+
+  /* Page / Content Area */
+  --color-page-bg: #f1f5f9;
+  --color-topbar-bg: #ffffff;
+  --color-topbar-border: #e2e8f0;
+
+  /* Surface / cards */
+  --color-surface: #ffffff;
+  --color-surface-hover: #f8fafc;
+  --color-surface-raised: #ffffff;
+  --color-border: #e2e8f0;
+  --color-border-light: #f1f5f9;
+  --color-border-dashed: #cbd5e1;
+
+  /* Typography */
+  --color-text-primary: #0f172a; /* near black — headings, strong labels */
+  --color-text-secondary: #475569; /* slate — body text, descriptions */
+  --color-text-muted: #94a3b8; /* light slate — hints, placeholders, subtitles */
+  --color-text-disables: #cbd5e1; /* disabled text */
+  --color-text-inverse: #ffffff; /* white text on dark backgrounds */
+  --color-text-link: #f97316; /* orange — View links, clickable text */
+
+  /* Semantic Colors */
+  --color-success: #22c55e;
+  --color-success-bg: #f0fdf4;
+  --color-success-text: #16a34a;
+
+  --color-warning: #f59e0b;
+  --color-warning-bg: #fffbeb;
+  --color-warning-text: #d97706;
+
+  --color-danger: #ef4444;
+  --color-danger-bg: #fef2f2;
+  --color-danger-text: #dc2626;
+
+  --color-info: #3b82f6;
+  --color-info-bg: #eff6ff;
+  --color-info-text: #2563eb;
+
+
+}
+
+*, *::before, *::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 body {
   min-height: 100vh;
+  background-color: #f1f5f9;
 }
 
-/* ************************** */
+/* ************************** Roaa */
+
+thead th {
+  background-color: #e2e8f0 !important;
+  color: #64748b !important;
+  font-family: "Public Sans", sans-serif;
+  font-size: 0.75rem;
+}
+
+tbody td {
+  color: #475569 !important;
+  font-family: "Public Sans", sans-serif;
+  font-size: 0.875rem;
+}
+
+tbody td:first-child {
+  font-size: 1rem;
+}
+
+.table > :not(caption) > * > * {
+  border-right: 1px solid #e2e8f0;
+}
+
+.table > :not(caption) > * > *:last-child {
+  border-right: none;
+} 
+
+.edit-btn,
+.delete-btn {
+    padding: 0 !important;
+}
+
+td:has(.edit-btn) {
+    white-space: nowrap;
+}
+
+.primary-btn {
+  background-color: #ec5b13;
+}
+
+.primary-btn:hover,
+.primary-btn:focus {
+  background-color: #ef6b28;
+}
+
+.search {
+  outline: none;
+}
+
+.add-supplier-section, 
+.add-category-section{
+  display: none;
+}
+
+.fa-trash-can:hover,
+.fa-pen-to-square:hover {
+  scale: 1.2;
+  cursor: pointer;
+}
+
+
+/* ************************** Yousef */
 .bd-placeholder-img {
   font-size: 1.125rem;
   text-anchor: middle;
