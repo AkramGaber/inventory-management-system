@@ -22,52 +22,52 @@
     <!-- ! Use db.js and utils.js -->
     <!-- ! NEED TO FIND A SOLUTION FOR ADDING IT INTO THE MAIN CONTAINER NEXT TO NAV -->
     <!-- ? Main -->
-    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
-      <div class="container-fluid p-4">
-        <div>
-          <!-- Table Header -->
-          <div class="d-flex justify-content-between align-items-center mb-4">
-            <h1>Purchase Orders</h1>
-            <button
-              id="createBtn"
-              type="button"
-              class="btn btn-primary"
-              data-bs-toggle="modal"
-              data-bs-target="#createOrderModal"
-            >
-              <i class="bi bi-plus-circle me-2"></i>Create Purchase Order
-            </button>
-          </div>
-          <!-- Table -->
-          <div class="card">
-            <div class="card-body">
-              <div class="table-responsive">
-                <table class="table table-striped table-bordered table-hover">
-                  <thead class="table-dark">
-                    <tr>
-                      <th>Order ID</th>
-                      <th>Supplier</th>
-                      <th>Order Date</th>
-                      <th>Expected Date</th>
-                      <th>Total Amount</th>
-                      <th>Status</th>
-                      <th>Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td colspan="7" class="text-center text-muted">
-                        No purchase orders found
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
+    <!-- * Every main wrapper in a html file should have the injected id -->
+    <div id="injected" class="container-fluid p-4">
+      <div>
+        <!-- Table Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h1>Purchase Orders</h1>
+          <button
+            id="createBtn"
+            type="button"
+            class="btn btn-primary"
+            data-bs-toggle="modal"
+            data-bs-target="#createOrderModal"
+          >
+            <i class="bi bi-plus-circle me-2"></i>Create Purchase Order
+          </button>
+        </div>
+        <!-- Table -->
+        <div class="card">
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-striped table-bordered table-hover">
+                <thead class="table-dark">
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Supplier</th>
+                    <th>Order Date</th>
+                    <th>Expected Date</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="7" class="text-center text-muted">
+                      No purchase orders found
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
       </div>
-    </main>
+    </div>
+
     <!-- ? Modal -->
     <div class="modal fade" id="createOrderModal" tabindex="-1">
       <div class="modal-dialog modal-lg">
@@ -215,7 +215,7 @@
       integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
       crossorigin="anonymous"
     ></script>
-    <script src="/js/navbar.js"></script>
+    <script src="/js/navbar.js" type="module"></script>
     <script src="/js/orders.js" type="module"></script>
   </body>
 </html>

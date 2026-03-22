@@ -1,5 +1,6 @@
 import DB from "./db.js";
 import utils from "./utils.js";
+import { injectPageContent } from "./navbar.js";
 
 const supplierSelect = document.querySelector("#supplierSelect");
 const productSelect = document.querySelector("#productSelect");
@@ -64,3 +65,11 @@ supplierSelect.addEventListener("change", onSupplierChange);
 if (createOrderBtn) {
   createOrderBtn.addEventListener("click", renderCaller);
 }
+
+// Inject the page content into the navbar wrapper
+document.addEventListener("DOMContentLoaded", () => {
+  const contentContainer = document.querySelector("#injected");
+  if (contentContainer) {
+    injectPageContent(contentContainer);
+  }
+});
