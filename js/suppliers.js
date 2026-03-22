@@ -1,14 +1,15 @@
 import db from "./db.js";
-import utils from "./utils.js";
+import {showToast, generateNextId, formatDate, confirmDelete, logAction, ACTIONS} from "./utils.js";
 
 let addSupplierbtn = document.querySelector(".add-supplier-btn");
 let dialog = document.querySelector("dialog");
 let submitNewSupplier = document.querySelector(".submit-new-supplier");
-let closeDialogButton = document.querySelector(".btn-close");
+let closeDialogButton = document.querySelector(".btn-dialog-close");
 let cancelbtn = document.querySelector(".cancel-btn");
 let suppliersTable = document.querySelector("tbody");
-db.seed();
 
+
+//db.seed();
 function renderSuppliers(suppliers) {
   //let suppliers = db.getSuppliers();
   suppliersTable.innerHTML = "";
@@ -97,7 +98,7 @@ submitNewSupplier.addEventListener("click", () => {
 
   if (errors.length > 0) {
     console.log(errors);
-    utils.showToast(errors[0], "error");
+    showToast(errors[0], "error");
     return;
   }
 
@@ -109,18 +110,20 @@ submitNewSupplier.addEventListener("click", () => {
       phone,
       address,
     });
-    utils.showToast("Supplier was updated successfully");
+    showToast("Supplier was updated successfully");
+    logAction(ACTIONS.SUPPLIER_UPDATED, `Updated supplier: ${name}`); // if name was updated, do i put new or old name? 
   } else {
     db.addSupplier({
-      id: utils.generateNextId(db.getSuppliers(), "sup"),
+      id: generateNextId(db.getSuppliers(), "sup"),
       name,
       contact,
       email,
       phone,
       address,
-      createdAt: utils.formatDate(Date.now()),
+      createdAt: formatDate(Date.now()),
     });
-    utils.showToast("Supplier was added successfully");
+    showToast("Supplier was added successfully");
+    logAction(ACTIONS.SUPPLIER_ADDED, `Added supplier: ${name}`);
   }
 
   refreshTable();
@@ -140,10 +143,11 @@ suppliersTable.addEventListener("click", (e) => {
   } else if (e.target.classList.contains("fa-trash-can")) {
     const supplierId = e.target.parentElement.closest("tr").id;
     let supplier = getSupplierById(supplierId);
-    if (utils.confirmDelete(supplier.name)) {  
+    if (confirmDelete(supplier.name)) {  
       db.deleteSupplier(supplierId);
       refreshTable();
-      utils.showToast("Supplier was deleted successfully");
+      showToast("Supplier was deleted successfully");
+      logAction(ACTIONS.SUPPLIER_DELETED, `Deleted supplier: ${supplier.name}`);
     }
   }
 });

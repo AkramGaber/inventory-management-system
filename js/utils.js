@@ -1,4 +1,4 @@
-import { DB } from "./db.js";
+import  DB  from "./db.js";
 //& Actions object that contains all actions
 const ACTIONS = {
     PRODUCT_ADDED: "PRODUCT_ADDED",
