@@ -1,5 +1,11 @@
 import DB from "./db.js";
-import { generateUniqueId } from "./utils.js";
+import {
+  // generateUniqueId,
+  generateNextId,
+  logAction,
+  confirmDelete,
+  ACTIONS,
+} from "./utils.js";
 ///////
 let filtCat = document.querySelector(".filter-select-cat");
 let filtStat = document.querySelector(".filter-select-status");
@@ -113,6 +119,14 @@ document.querySelector(".add-prod-dialog").addEventListener("click", (e) => {
   let reorder = document.getElementById("dialog-reorder");
 
   if (
+    Number(reorder.value) < 0 ||
+    Number(quantity.value) < 0 ||
+    Number(price.value) <= 0
+  ) {
+    alert("please enter valid numeric value");
+    return;
+  }
+  if (
     !name.value ||
     !sku.value ||
     !price.value ||
@@ -127,7 +141,7 @@ document.querySelector(".add-prod-dialog").addEventListener("click", (e) => {
   let now = new Date();
 
   let newProd = {
-    id: generateUniqueId("prod"),
+    id: generateNextId(products, "prod"),
     sku: sku.value,
     name: name.value,
     categoryId: catId,
@@ -141,6 +155,10 @@ document.querySelector(".add-prod-dialog").addEventListener("click", (e) => {
   DB.addProduct(newProd);
   populate();
   dialog.close();
+  logAction(
+    ACTIONS.PRODUCT_ADDED,
+    `product ${name.value} with the sku: ${sku.value} has been added`,
+  );
   name.value = "";
   sku.value = "";
   price.value = "";
@@ -281,9 +299,10 @@ document.querySelector("body").addEventListener("click", (e) => {
   if (e.target.id === "delete") {
     let sku = e.target.closest(".row").querySelector("#data-sku");
     let id = products.find((prod) => prod.sku === sku.textContent).id;
-    if (confirm("are you sure you want to delete this product?")) {
+    if (confirmDelete(id)) {
       DB.deleteProduct(id);
       populate();
+      logAction(ACTIONS.PRODUCT_DELETED, `product ${id} has been deleted`);
     }
   }
 });
@@ -295,7 +314,16 @@ document.querySelector(".edit-dialog").addEventListener("click", (e) => {
   let price = document.getElementById("dialog-edit-price").value;
   let quantity = document.getElementById("dialog-quantity-edit").value;
   let reorder = document.getElementById("dialog-reorder-edit").value;
+  let isSku = products.find((el) => el.sku === sku && el.id !== id);
 
+  if (isSku) {
+    alert("sku must be unique");
+    return;
+  }
+  if (Number(reorder) < 0 || Number(quantity) < 0 || Number(price) <= 0) {
+    alert("please enter valid numeric value");
+    return;
+  }
   if (
     !name ||
     !sku ||
@@ -316,7 +344,8 @@ document.querySelector(".edit-dialog").addEventListener("click", (e) => {
     categoryId: getCategoryId(editCat.value),
     supplierId: getSupplierId(editSupp.value),
   });
-
+  currPage = 1;
   populate();
   editDialog.close();
+  logAction(ACTIONS.PRODUCT_UPDATED, `product ${id} has been updated`);
 });
