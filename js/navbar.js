@@ -1,4 +1,4 @@
-const bodyElm = document.querySelector("#body");
+const bodyElm = document.querySelector("body");
 
 function getCurrentPage() {
   const currentPage = window.location.pathname.split("/").pop() || "index.html";

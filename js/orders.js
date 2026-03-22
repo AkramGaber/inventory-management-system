@@ -4,50 +4,63 @@ import utils from "./utils.js";
 const supplierSelect = document.querySelector("#supplierSelect");
 const productSelect = document.querySelector("#productSelect");
 const createOrderBtn = document.querySelector("#createBtn");
+// TESTING
 DB.seed();
 
-//? Function rendering options for suppliers & products:
+// ? Rendering supplier & product options:
 function renderSupplierOptions() {
-  let suppliers = DB.getSuppliers();
+  const suppliers = DB.getSuppliers();
   supplierSelect.innerHTML = "";
-  // todo: Showing products based on supplier chosen:
 
   if (suppliers && suppliers.length > 0) {
+    supplierSelect.insertAdjacentHTML(
+      "beforeend",
+      `<option value="">Select supplier</option>`,
+    );
     suppliers.forEach((supplier) => {
       const optionHtml = `<option value='${supplier.id}'>${supplier.name}</option>`;
-
       supplierSelect.insertAdjacentHTML("beforeend", optionHtml);
     });
   } else {
     supplierSelect.innerHTML = `<option value="">No suppliers available</option>`;
   }
 }
-// function showSupplierProducts() {
-//   let supplierProducts = [];
-//   supplierSelect.addEventListener("change", (event) => {
-//     let selectedValue = event.target.value.id;
-//   });
-// }
 
-// todo: Should render only supplier's products:
-function renderProductOptions() {
-  let products = DB.getProducts();
+function renderProductOptions(supplierId = "") {
+  const products = DB.getProducts();
   productSelect.innerHTML = "";
 
-  if (products && products.length > 0) {
-    products.forEach((product) => {
-      const optionHtml = `<option value='${product.id}'>${product.name}</option>`;
+  if (!supplierId) {
+    productSelect.innerHTML = `<option value="">Please select supplier first</option>`;
+    return;
+  }
+  // * Getting only the supplier's products for rendering:
+  const supplierProducts = products.filter(
+    (product) => product.supplierId === supplierId,
+  );
 
+  if (supplierProducts.length > 0) {
+    supplierProducts.forEach((product) => {
+      const optionHtml = `<option value='${product.id}'>${product.name}</option>`;
       productSelect.insertAdjacentHTML("beforeend", optionHtml);
     });
   } else {
-    productSelect.innerHTML = `<option value="">No products available</option>`;
+    productSelect.innerHTML = `<option value="">No products available for this supplier</option>`;
   }
 }
-// * To avoid multiple event listeners for one button:
-function renderCaller() {
-  renderProductOptions();
-  renderSupplierOptions();
+
+function onSupplierChange(event) {
+  renderProductOptions(event.target.value);
 }
 
-createOrderBtn.addEventListener("click", renderCaller);
+// * To avoid multiple eventlisteners for one button:
+function renderCaller() {
+  renderSupplierOptions();
+  renderProductOptions();
+}
+renderCaller();
+
+supplierSelect.addEventListener("change", onSupplierChange);
+if (createOrderBtn) {
+  createOrderBtn.addEventListener("click", renderCaller);
+}
