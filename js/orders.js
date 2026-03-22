@@ -26,7 +26,6 @@ function renderSupplierOptions() {
     supplierSelect.innerHTML = `<option value="">No suppliers available</option>`;
   }
 }
-
 function renderProductOptions(supplierId = "") {
   const products = DB.getProducts();
   productSelect.innerHTML = "";
@@ -53,17 +52,28 @@ function renderProductOptions(supplierId = "") {
 function onSupplierChange(event) {
   renderProductOptions(event.target.value);
 }
+// ? Making sure date input is right:
+function setMinDate() {
+  const today = new Date();
+  const formattedDate = today.toISOString().split("T")[0];
+  const minDateInput = document.querySelector("#minDateField");
+  const maxDateInput = document.querySelector("#maxDateField");
+  minDateInput.setAttribute("min", formattedDate);
+  minDateInput.setAttribute("value", formattedDate);
+  maxDateInput.setAttribute("min", formattedDate);
+}
 
 // * To avoid multiple eventlisteners for one button:
-function renderCaller() {
+function caller() {
   renderSupplierOptions();
   renderProductOptions();
+  setMinDate();
 }
-renderCaller();
+caller();
 
 supplierSelect.addEventListener("change", onSupplierChange);
 if (createOrderBtn) {
-  createOrderBtn.addEventListener("click", renderCaller);
+  createOrderBtn.addEventListener("click", caller);
 }
 
 // Inject the page content into the navbar wrapper
