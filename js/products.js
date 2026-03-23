@@ -1,6 +1,8 @@
 import DB from "./db.js";
 import utils from "./utils.js";
 const { generateNextId, logAction, confirmDelete, ACTIONS } = utils;
+import { injectPageContent } from "./navbar.js";
+
 ///////
 let filtCat = document.querySelector(".filter-select-cat");
 let filtStat = document.querySelector(".filter-select-status");
@@ -86,7 +88,13 @@ const populate = () => {
   ///////////////////////////
   renderProducts(products);
 };
-document.addEventListener("DOMContentLoaded", populate);
+document.addEventListener("DOMContentLoaded", () => {
+  const contentContainer = document.querySelector("#injected");
+  if (contentContainer) {
+    injectPageContent(contentContainer);
+  }
+  populate();
+});
 
 document.querySelector(".add-prod-dialog").addEventListener("click", (e) => {
   e.preventDefault();
