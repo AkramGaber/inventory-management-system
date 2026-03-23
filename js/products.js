@@ -204,9 +204,9 @@ let renderProducts = (products) => {
 };
 ///////////////////////
 const searchBox = document.querySelector(".search-input");
-searchBox.addEventListener("keyup", (e) => {
+searchBox.addEventListener("input", (e) => {
   let arr = products;
-  if (filtCat.value) {
+  if (filtCat.value && filtCat.value !== "all") {
     arr = filteredProducts;
   }
   filteredProducts = arr.filter((prod) => {
