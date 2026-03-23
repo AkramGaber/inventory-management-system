@@ -1,11 +1,11 @@
-import { DB } from "./db.js";
-import {
-  ACTIONS,
-  generateNextId,
-  showToast,
-  confirmDelete,
-  logAction,
-} from "./utils.js";
+import DB from "./db.js";
+import utils from "./utils.js";
+const {  
+    generateNextId,  
+    showToast, 
+    confirmDelete, 
+    logAction } = utils;
+import { injectPageContent } from "./navbar.js";
 import { injectPageContent } from "./navbar.js";
 
 //^ Dom Selectors:

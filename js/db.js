@@ -675,4 +675,4 @@ const DB = {
   },
 };
 
-export { DB };
+export default { DB };

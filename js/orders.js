@@ -1,12 +1,13 @@
-import { DB } from "./db.js";
-import { ACTIONS, 
-    generateUniqueId, 
+import DB from "./db.js";
+import utils from "./utils.js";
+const { generateUniqueId, 
     generateNextId, 
     formatDate, 
     formatCurrency, 
     showToast, 
     confirmDelete, 
-    logAction } from "./utils.js";
+    logAction } = utils;
+import { injectPageContent } from "./navbar.js";
 import { injectPageContent } from "./navbar.js";
 
 const supplierSelect = document.querySelector("#supplierSelect");
