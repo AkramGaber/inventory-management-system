@@ -1,5 +1,6 @@
 import db from "./db.js";
-import {showToast, generateNextId, formatDate, confirmDelete, logAction, ACTIONS} from "./utils.js";
+import utils from "./utils.js";
+import { injectPageContent } from "./navbar.js";
 
 let addSupplierbtn = document.querySelector(".add-supplier-btn");
 let dialog = document.querySelector("dialog");
@@ -8,15 +9,15 @@ let closeDialogButton = document.querySelector(".btn-dialog-close");
 let cancelbtn = document.querySelector(".cancel-btn");
 let suppliersTable = document.querySelector("tbody");
 
-
 //db.seed();
 function renderSuppliers(suppliers) {
   //let suppliers = db.getSuppliers();
+  suppliers = suppliers.filter( supplier => supplier.deleted === false);
   suppliersTable.innerHTML = "";
   if (suppliers && suppliers.length > 0) {
     suppliers.forEach((supplier) => {
-      const html = `
-            <tr id="${supplier.id}">
+        const html = `
+            <tr>
                 <td class="fw-bold" >
                 <i class="fa-solid fa-boxes-packing mx-1" style="color: #ec5b13;"></i>
                 ${supplier.name}
@@ -26,14 +27,19 @@ function renderSuppliers(suppliers) {
                 <td>${supplier.phone}</td>
                 <td>${supplier.address}</td>
                 <td>
-                <i class="fa-regular fa-pen-to-square" style="color: #94A3B8;"></i>
-                <i class="fa-regular fa-trash-can" style="color: #94A3B8;"></i>
+                      <button class="btn btn-sm edit-btn" data-id="${supplier.id}" title="Edit">
+                            <i class="fa-regular fa-pen-to-square" style="color:#94A3B8"></i>
+                      </button>
+                      <button class="btn btn-sm delete-btn" data-id="${supplier.id}" title="Delete">
+                            <i class="fa-regular fa-trash-can" style="color:#94A3B8"></i>
+                      </button>
                 </td>
             </tr>
         `;
 
-      suppliersTable.insertAdjacentHTML("beforeend", html);
-    });
+        suppliersTable.insertAdjacentHTML("beforeend", html);
+      }
+    );
   } else {
     suppliersTable.innerHTML = `
     <tr>
@@ -98,7 +104,7 @@ submitNewSupplier.addEventListener("click", () => {
 
   if (errors.length > 0) {
     console.log(errors);
-    showToast(errors[0], "error");
+    utils.showToast(errors[0], "error");
     return;
   }
 
@@ -110,20 +116,24 @@ submitNewSupplier.addEventListener("click", () => {
       phone,
       address,
     });
-    showToast("Supplier was updated successfully");
-    logAction(ACTIONS.SUPPLIER_UPDATED, `Updated supplier: ${name}`); // if name was updated, do i put new or old name? 
+    utils.showToast("Supplier was updated successfully");
+    utils.logAction(
+      utils.ACTIONS.SUPPLIER_UPDATED,
+      `Updated supplier: ${name}`,
+    ); // if name was updated, do i put new or old name?
   } else {
     db.addSupplier({
-      id: generateNextId(db.getSuppliers(), "sup"),
+      id: utils.generateNextId(db.getSuppliers(), "sup"),
       name,
       contact,
       email,
       phone,
       address,
-      createdAt: formatDate(Date.now()),
+      createdAt: new Date().toISOString(),
+      deleted: false,
     });
-    showToast("Supplier was added successfully");
-    logAction(ACTIONS.SUPPLIER_ADDED, `Added supplier: ${name}`);
+    utils.showToast("Supplier was added successfully");
+    utils.logAction(utils.ACTIONS.SUPPLIER_ADDED, `Added supplier: ${name}`);
   }
 
   refreshTable();
@@ -136,18 +146,24 @@ addSupplierbtn.addEventListener("click", () => {
 
 /// edit supplier
 suppliersTable.addEventListener("click", (e) => {
-  if (e.target.classList.contains("fa-pen-to-square")) {
-    const supplierId = e.target.parentElement.closest("tr").id;
-    let supplier = getSupplierById(supplierId);
+  let editbtn = e.target.closest(".edit-btn");
+  let deletebtn = e.target.closest(".delete-btn");
+
+  if (editbtn) {
+    let supplier = getSupplierById(editbtn.dataset.id);
     openDialog("edit", supplier);
-  } else if (e.target.classList.contains("fa-trash-can")) {
-    const supplierId = e.target.parentElement.closest("tr").id;
-    let supplier = getSupplierById(supplierId);
-    if (confirmDelete(supplier.name)) {  
-      db.deleteSupplier(supplierId);
+  }
+
+  if (deletebtn) {
+    let supplier = getSupplierById(deletebtn.dataset.id);
+    if (utils.confirmDelete(supplier.name)) {
+      db.updateSupplier(deletebtn.dataset.id, { deleted: true });
       refreshTable();
-      showToast("Supplier was deleted successfully");
-      logAction(ACTIONS.SUPPLIER_DELETED, `Deleted supplier: ${supplier.name}`);
+      utils.showToast("Supplier was deleted successfully");
+      utils.logAction(
+        utils.ACTIONS.SUPPLIER_DELETED,
+        `Deleted supplier: ${supplier.name}`,
+      );
     }
   }
 });
@@ -184,7 +200,7 @@ function openDialog(mode, supplier = null) {
 
 let searchBox = document.querySelector(".search");
 searchBox.addEventListener("input", () => {
-    search(searchBox.value.trim());
+  search(searchBox.value.trim());
 });
 
 function search(value) {
@@ -192,25 +208,29 @@ function search(value) {
   let filterdSuppliers = [];
 
   suppliers.forEach((supplier) => {
-    for(let key of Object.keys(supplier)){
-         if( key !== "id" && key !== "createdAt" && supplier[key].toLowerCase().includes(value.toLowerCase())){
+    for (let key of Object.keys(supplier)) {
+      if (
+        key !== "id" &&
+        key !== "createdAt" &&
+        key !== "deleted" &&
+        supplier[key].toLowerCase().includes(value.toLowerCase())
+      ) {
         filterdSuppliers.push(supplier);
         break;
-      }    
+      }
     }
   });
 
   renderSuppliers(filterdSuppliers);
 }
 
-
 function refreshTable() {
-    const searchValue = document.querySelector(".search").value;
-    if (searchValue.trim()) {
-        search(searchValue);
-    } else {
-        renderSuppliers(db.getSuppliers());
-    }
+  const searchValue = document.querySelector(".search").value;
+  if (searchValue.trim()) {
+    search(searchValue);
+  } else {
+    renderSuppliers(db.getSuppliers());
+  }
 }
 
 cancelbtn.addEventListener("click", () => {
@@ -226,6 +246,14 @@ function closeDialog() {
   dialog.close();
   document.querySelector("dialog form").reset();
 }
+
+// Inject the page content into the navbar wrapper
+document.addEventListener("DOMContentLoaded", () => {
+  const contentContainer = document.querySelector("#injected");
+  if (contentContainer) {
+    injectPageContent(contentContainer);
+  }
+});
 
 // get supplier by id || helper
 function getSupplierById(id) {

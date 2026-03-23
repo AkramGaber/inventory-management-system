@@ -165,37 +165,41 @@ const DB = {
                 id: 'sup_001',
                 name: 'TechWorld Ltd',
                 contact: 'Ahmed Hassan',
-                phone: '+20-100-000-0001',
+                phone: '01000000001',
                 email: 'ahmed@techworld.com',
                 address: '12 Nile St, Cairo',
-                createdAt: '2026-03-12T09:05:00.000Z'
+                createdAt: '2026-03-12T09:05:00.000Z',
+                deleted: false
             },
             {
                 id: 'sup_002',
                 name: 'OfficeHub Egypt',
                 contact: 'Sara Mahmoud',
-                phone: '+20-110-000-0002',
+                phone: '01100000002',
                 email: 'sara@officehub.eg',
                 address: '45 Tahrir Ave, Giza',
-                createdAt: '2026-03-12T09:06:00.000Z'
+                createdAt: '2026-03-12T09:06:00.000Z',
+                deleted: false
             },
             {
                 id: 'sup_003',
                 name: 'NetGear Arabia',
                 contact: 'Omar Khalil',
-                phone: '+20-122-000-0003',
+                phone: '01220000003',
                 email: 'omar@netgear-arabia.com',
                 address: '7 Smart Village, 6th of October',
-                createdAt: '2026-03-12T09:07:00.000Z'
+                createdAt: '2026-03-12T09:07:00.000Z',
+                deleted: false
             },
             {
                 id: 'sup_004',
                 name: 'FurniCo',
                 contact: 'Layla Nour',
-                phone: '+20-100-000-0004',
+                phone: '01000000004',
                 email: 'layla@furnico.com',
                 address: '88 Industrial Zone, Alexandria',
-                createdAt: '2026-03-12T09:08:00.000Z'
+                createdAt: '2026-03-12T09:08:00.000Z',
+                deleted: false
             },
         ]);
 
