@@ -6,6 +6,7 @@ import {
   confirmDelete,
   logAction,
 } from "./utils.js";
+import { injectPageContent } from "./navbar.js";
 
 //^ Dom Selectors:
 const AddCategoryBtn = document.querySelector(".add-category-btn");
@@ -190,4 +191,12 @@ function getCategoryById(id) {
 }
 
 window.addEventListener("load", renderCategories);
+
+//~ injecting the page content into injected wrapper
+document.addEventListener("DOMContentLoaded", () => {
+  const contentContainer = document.querySelector("#injected");
+  if (contentContainer) {
+    injectPageContent(contentContainer);
+  }
+});
 // console.log(DB.seed());
