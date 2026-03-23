@@ -113,7 +113,7 @@ const logAction = (action, message) => {
   DB.addLog(newLog);
 };
 
-export {
+export default {
   ACTIONS,
   generateUniqueId,
   generateNextId,
