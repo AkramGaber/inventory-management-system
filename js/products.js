@@ -79,20 +79,14 @@ const populate = () => {
   editSupp.innerHTML = "<option>Select Supplier</option>";
 
   categories.forEach((cat) => {
-    const option = document.createElement("option");
-    option.value = cat.name;
-    option.textContent = cat.name;
-    selectCat.appendChild(option);
-    filtCat.appendChild(option);
-    editCat.appendChild(option);
+    selectCat.appendChild(createOption(cat.name));
+    filtCat.appendChild(createOption(cat.name));
+    editCat.appendChild(createOption(cat.name));
   });
 
   suppliers.forEach((supp) => {
-    const option = document.createElement("option");
-    option.value = supp.name;
-    option.textContent = supp.name;
-    selectSupp.appendChild(option);
-    editSupp.appendChild(option);
+    selectSupp.appendChild(createOption(supp.name));
+    editSupp.appendChild(createOption(supp.name));
   });
   ///////////////////////////
   renderProducts(products);
@@ -177,6 +171,9 @@ let renderProducts = (products) => {
   div.innerHTML = "";
 
   pageProducts.forEach((prod) => {
+    if (!getCategory(prod.categoryId) || !getSupplier(prod.supplierId)) {
+      return;
+    }
     const status = getProductStatus(prod);
     let html = `<div class="data row align-items-center text-center">
               <p class="col" id="data-sku">${prod.sku}</p>
@@ -349,3 +346,10 @@ document.querySelector(".edit-dialog").addEventListener("click", (e) => {
   editDialog.close();
   logAction(ACTIONS.PRODUCT_UPDATED, `product ${id} has been updated`);
 });
+
+const createOption = (value) => {
+  const option = document.createElement("option");
+  option.value = value;
+  option.textContent = value;
+  return option;
+};
