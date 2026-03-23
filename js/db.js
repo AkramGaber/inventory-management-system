@@ -157,21 +157,25 @@ const DB = {
       {
         id: "cat_001",
         name: "Electronics",
+        description: "Electronics devices and Accessories",
         createdAt: "2026-03-15T09:00:00.000Z",
       },
       {
         id: "cat_002",
         name: "Office Supplies",
+        description: "Office and stationery items",
         createdAt: "2026-03-15T09:01:00.000Z",
       },
       {
         id: "cat_003",
         name: "Furniture",
+        description: "Office and Home furniture",
         createdAt: "2026-03-15T09:02:00.000Z",
       },
       {
         id: "cat_004",
         name: "Networking",
+        description: "Networking related items",
         createdAt: "2026-03-15T09:03:00.000Z",
       },
     ]);
