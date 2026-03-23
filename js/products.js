@@ -1,11 +1,6 @@
 import DB from "./db.js";
-import {
-  // generateUniqueId,
-  generateNextId,
-  logAction,
-  confirmDelete,
-  ACTIONS,
-} from "./utils.js";
+import utils from "./utils.js";
+const { generateNextId, logAction, confirmDelete, ACTIONS } = utils;
 ///////
 let filtCat = document.querySelector(".filter-select-cat");
 let filtStat = document.querySelector(".filter-select-status");
