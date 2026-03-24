@@ -9,7 +9,7 @@ let closeDialogButton = document.querySelector(".btn-dialog-close");
 let cancelbtn = document.querySelector(".cancel-btn");
 let suppliersTable = document.querySelector("tbody");
 
-//db.seed();
+db.seed();
 function renderSuppliers(suppliers) {
   //let suppliers = db.getSuppliers();
   suppliers = suppliers.filter( supplier => supplier.deleted === false);
@@ -156,7 +156,11 @@ suppliersTable.addEventListener("click", (e) => {
 
   if (deletebtn) {
     let supplier = getSupplierById(deletebtn.dataset.id);
-    if (utils.confirmDelete(supplier.name)) {
+    let purchaseOrders = db.getOrders();
+    let supplierWithPendingOrder = purchaseOrders.find(order => (order.status === "Pending" && order.supplierId === supplier.id));
+    if(supplierWithPendingOrder){
+      utils.showToast("This supplier can't be deleted becasuse it has a pending order", "error");
+    } else if (utils.confirmDelete(supplier.name)) {
       db.updateSupplier(deletebtn.dataset.id, { deleted: true });
       refreshTable();
       utils.showToast("Supplier was deleted successfully");
