@@ -80,7 +80,7 @@
             ></button>
           </div>
           <!--*====================Start of the form=======================*-->
-          <form class="">
+          <form id="poForm" class="">
             <div class="modal-body">
               <div class="mb-3">
                 <label class="form-label">Supplier *</label
@@ -98,6 +98,7 @@
                       type="date"
                       class="form-control"
                       value=""
+                      required
                       id="minDateField"
                     />
                   </div>
@@ -111,6 +112,7 @@
                       type="date"
                       class="form-control"
                       value=""
+                      required
                       id="maxDateField"
                     />
                   </div>
@@ -188,7 +190,7 @@
                 Cancel
               </button>
               <!-- todo: When clicking create a log using the utils.js file (logAction) should be registered  -->
-              <button type="submit" class="btn btn-primary">
+              <button id="addOrderBtn" type="submit" class="btn btn-primary">
                 Create Order
               </button>
             </div>

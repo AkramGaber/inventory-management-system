@@ -6,6 +6,8 @@ const supplierSelect = document.querySelector("#supplierSelect");
 const productSelect = document.querySelector("#productSelect");
 const addProdBtn = document.querySelector("#addProdBtn");
 const createOrderBtn = document.querySelector("#createBtn");
+const poForm = document.querySelector("#poForm");
+
 // TESTING
 DB.seed();
 
@@ -86,6 +88,7 @@ function renderChosenProducts() {
   const tableBody = document.querySelector("#tableBody");
   const unitPriceElm = document.querySelector("#unitPrice");
   const productQuantityElm = document.querySelector("#productQuantity");
+
   // ! Gets the selected product index to then get the value of the shown 'text':
   const selectedProdIndex = productSelect.selectedIndex;
   const selectedProdValue = productSelect.options[selectedProdIndex].text;
@@ -99,6 +102,7 @@ function renderChosenProducts() {
     const row = document.createElement("tr");
     // * This class is later used to check for the amount of rows to remove the whole table body if there was only one row existing and it got removed:
     row.classList.add("rows");
+    row.dataset.id = productSelect.value;
 
     const cellName = document.createElement("td");
     cellName.textContent = `${selectedProdValue}`;
@@ -149,19 +153,108 @@ function renderChosenProducts() {
 }
 addProdBtn.addEventListener("click", renderChosenProducts);
 
+// ? Creating PO:
+poForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  //* Gathering Items from the table rows
+  const itemRows = document.querySelectorAll(".rows");
+  if (itemRows.length === 0) {
+    utils.showToast("Please add at least one product", "error");
+    return;
+  }
+
+  const items = Array.from(itemRows).map((row) => ({
+    productId: row.dataset.id, // Ensure you store the ID somewhere or match by name
+    quantity: parseInt(row.cells[1].textContent),
+    // * Converting the string to a float that can be used for multiplication:
+    unitPrice: parseFloat(row.cells[2].textContent.replace(/[^0-9.]/g, "")),
+  }));
+
+  //* Creating the Order Object
+  const totalValue = parseFloat(
+    document.querySelector("#totalPrices").textContent.replace(/[^0-9.]/g, ""),
+  );
+
+  const newOrder = {
+    id: utils.generateNextId(DB.getOrders(), "po"),
+    poNumber: `PO-${Date.now().toString().slice(-4)}`,
+    supplierId: supplierSelect.value,
+    status: "Pending",
+    items: items,
+    totalValue: totalValue,
+    createdAt: new Date().toISOString(),
+    expectedDate: document.querySelector("#maxDateField").value,
+    receivedAt: null,
+  };
+
+  // * Saving to DB and Log
+  DB.addOrder(newOrder);
+  utils.logAction(
+    utils.ACTIONS.ORDER_CREATED,
+    `Created order ${newOrder.poNumber}`,
+  );
+
+  // * Closing the Modal
+  const modalEl = document.querySelector("#createOrderModal");
+  const modalInstance = bootstrap.Modal.getInstance(modalEl);
+  modalInstance.hide();
+
+  // * Refreshing the Main Table and Reseting the Form
+  renderMainOrdersTable();
+  poForm.reset();
+  document.querySelectorAll(".rows").forEach((el) => el.remove());
+  document.querySelector("#tableWrapper").classList.add("hidden");
+  utils.showToast("Order created successfully!", "success");
+});
+
+// ? Rendering the Main Table:
+function renderMainOrdersTable() {
+  const mainTbody = document.querySelector("table.table-bordered tbody");
+  const orders = DB.getOrders(); // Fetches from localStorage
+  const suppliers = DB.getSuppliers();
+
+  if (orders.length === 0) return;
+
+  mainTbody.innerHTML = ""; // Clear the "No orders found" placeholder
+
+  orders.forEach((order) => {
+    const supplier = suppliers.find((s) => s.id === order.supplierId);
+    const row = `
+      <tr>
+        <td>${order.poNumber}</td>
+        <td>${supplier ? supplier.name : "Unknown"}</td>
+        <td>${utils.formatDate(order.createdAt)}</td>
+        <td>${utils.formatDate(order.expectedDate)}</td>
+        <td>${utils.formatCurrency(order.totalValue)}</td>
+        <td><span class="badge ${order.status === "Received" ? "bg-success" : "bg-warning"}">${order.status}</span></td>
+        <td>
+           <button class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></button>
+        </td>
+      </tr>
+    `;
+    mainTbody.insertAdjacentHTML("beforeend", row);
+  });
+}
 // * To avoid multiple eventlisteners for one button:
 function caller() {
   renderSupplierOptions();
   renderProductOptions();
   setMinDate();
 }
-caller();
 
 supplierSelect.addEventListener("change", onSupplierChange);
 if (createOrderBtn) {
   createOrderBtn.addEventListener("click", caller);
 }
 //-------------------------------------------------------------------
+// Initializing the page:
+// At the bottom of orders.js
+function init() {
+  caller();
+  renderMainOrdersTable();
+}
+init();
 // Inject the page content into the navbar wrapper
 document.addEventListener("DOMContentLoaded", () => {
   const contentContainer = document.querySelector("#injected");
