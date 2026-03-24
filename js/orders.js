@@ -1,13 +1,5 @@
 import DB from "./db.js";
 import utils from "./utils.js";
-const { generateUniqueId, 
-    generateNextId, 
-    formatDate, 
-    formatCurrency, 
-    showToast, 
-    confirmDelete, 
-    logAction } = utils;
-import { injectPageContent } from "./navbar.js";
 import { injectPageContent } from "./navbar.js";
 
 const supplierSelect = document.querySelector("#supplierSelect");
@@ -36,10 +28,12 @@ function renderSupplierOptions() {
 }
 function renderProductOptions(supplierId = "") {
   const products = DB.getProducts();
+  const unitPriceElm = document.querySelector("#unitPrice");
   productSelect.innerHTML = "";
 
   if (!supplierId) {
     productSelect.innerHTML = `<option value="">Please select supplier first</option>`;
+    unitPriceElm.textContent = "$0.00";
     return;
   }
   // * Getting only the supplier's products for rendering:
@@ -52,8 +46,11 @@ function renderProductOptions(supplierId = "") {
       const optionHtml = `<option value='${product.id}'>${product.name}</option>`;
       productSelect.insertAdjacentHTML("beforeend", optionHtml);
     });
+    //* Getting first element's price since this is the first one rendered:
+    unitPriceElm.textContent = `$${supplierProducts[0].price}`;
   } else {
     productSelect.innerHTML = `<option value="">No products available for this supplier</option>`;
+    unitPriceElm.textContent = "$0.00";
   }
 }
 
@@ -69,6 +66,17 @@ function setMinDate() {
   minDateInput.setAttribute("min", formattedDate);
   minDateInput.setAttribute("value", formattedDate);
   maxDateInput.setAttribute("min", formattedDate);
+}
+
+//? Product's price fetching:
+productSelect.addEventListener("change", fetchUnitPrice);
+
+function fetchUnitPrice(event) {
+  const unitPriceElm = document.querySelector("#unitPrice");
+  const products = DB.getProducts();
+  let product = products.find((product) => product.id === event.target.value);
+  //* Getting the first element then getting the price as unitPrice is an array of objects:
+  unitPriceElm.textContent = `$${product.price}`;
 }
 
 // * To avoid multiple eventlisteners for one button:
