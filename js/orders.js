@@ -4,6 +4,7 @@ import { injectPageContent } from "./navbar.js";
 
 const supplierSelect = document.querySelector("#supplierSelect");
 const productSelect = document.querySelector("#productSelect");
+const addProdBtn = document.querySelector("#addProdBtn");
 const createOrderBtn = document.querySelector("#createBtn");
 // TESTING
 DB.seed();
@@ -75,9 +76,78 @@ function fetchUnitPrice(event) {
   const unitPriceElm = document.querySelector("#unitPrice");
   const products = DB.getProducts();
   let product = products.find((product) => product.id === event.target.value);
-  //* Getting the first element then getting the price as unitPrice is an array of objects:
+
   unitPriceElm.textContent = `$${product.price}`;
 }
+
+//? Create chosen products table in the modal:
+function renderChosenProducts() {
+  const tableWrapper = document.querySelector("#tableWrapper");
+  const tableBody = document.querySelector("#tableBody");
+  const unitPriceElm = document.querySelector("#unitPrice");
+  const productQuantityElm = document.querySelector("#productQuantity");
+  // ! Gets the selected product index to then get the value of the shown 'text':
+  const selectedProdIndex = productSelect.selectedIndex;
+  const selectedProdValue = productSelect.options[selectedProdIndex].text;
+  const totalAmountElm = document.querySelector("#totalAmountRow");
+  const totalPricesElm = document.querySelector("#totalPrices");
+
+  //* Check if there are no suppliers chosen:
+  if (selectedProdValue !== "Please select supplier first") {
+    //Show table and then create rows when the button is clicked:
+    tableWrapper.classList.remove("hidden");
+    const row = document.createElement("tr");
+    // * This class is later used to check for the amount of rows to remove the whole table body if there was only one row existing and it got removed:
+    row.classList.add("rows");
+
+    const cellName = document.createElement("td");
+    cellName.textContent = `${selectedProdValue}`;
+
+    const cellQuantity = document.createElement("td");
+    cellQuantity.textContent = `${productQuantityElm.value}`;
+
+    const cellPrice = document.createElement("td");
+    cellPrice.textContent = `${unitPriceElm.textContent}`;
+
+    const cellTotal = document.createElement("td");
+    console.log();
+    const totalValue =
+      cellPrice.textContent.split("$")[1] * cellQuantity.textContent;
+    cellTotal.textContent = `$${totalValue}`;
+    cellTotal.classList.add("totalValues");
+
+    const removeBtn = document.createElement("td");
+    removeBtn.innerHTML = `<button type="button" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>`;
+    //* Removing the whole table if there is only one row getting deleted, and removing one row if there are more:
+    removeBtn.addEventListener("click", function () {
+      row.remove();
+      const remainingRows = document.querySelectorAll(".rows");
+      if (remainingRows.length === 0) {
+        tableWrapper.classList.add("hidden");
+      }
+      // * Updating total:
+      calculateGrandTotal();
+    });
+
+    row.appendChild(cellName);
+    row.appendChild(cellQuantity);
+    row.appendChild(cellPrice);
+    row.appendChild(cellTotal);
+    row.appendChild(removeBtn);
+
+    tableBody.insertBefore(row, totalAmountElm);
+    // * Calculating Grand total price:
+    const calculateGrandTotal = () => {
+      const totalValues = document.querySelectorAll(".totalValues");
+      const totalSum = [...totalValues].reduce((acc, elm) => {
+        return acc + (parseFloat(elm.textContent.replace("$", "")) || 0);
+      }, 0);
+      totalPricesElm.textContent = `$${totalSum.toFixed(2)}`;
+    };
+    calculateGrandTotal();
+  }
+}
+addProdBtn.addEventListener("click", renderChosenProducts);
 
 // * To avoid multiple eventlisteners for one button:
 function caller() {
@@ -91,7 +161,7 @@ supplierSelect.addEventListener("change", onSupplierChange);
 if (createOrderBtn) {
   createOrderBtn.addEventListener("click", caller);
 }
-
+//-------------------------------------------------------------------
 // Inject the page content into the navbar wrapper
 document.addEventListener("DOMContentLoaded", () => {
   const contentContainer = document.querySelector("#injected");
