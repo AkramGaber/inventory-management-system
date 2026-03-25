@@ -214,6 +214,14 @@ function renderLayout() {
                     <i class="bi bi-graph-up"></i> Reports
                   </a>
                 </li>
+                <li class="nav-item">
+                  <a
+                    class="nav-link d-flex align-items-center gap-2"
+                    href="log.html"
+                  >
+                    <i class="bi bi-activity"></i> Activity Log
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
