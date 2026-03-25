@@ -9,14 +9,19 @@ let closeDialogButton = document.querySelector(".btn-dialog-close");
 let cancelbtn = document.querySelector(".cancel-btn");
 let suppliersTable = document.querySelector("tbody");
 
-db.seed();
+// ! Condition to make sure that data isn't being overridden by the seeding each page refresh, but rather check if there is data already or not:
+const existingSuppliers = db.getSuppliers();
+if (existingSuppliers.length === 0) {
+  db.seed();
+}
+
 function renderSuppliers(suppliers) {
   //let suppliers = db.getSuppliers();
-  suppliers = suppliers.filter( supplier => supplier.deleted === false);
+  suppliers = suppliers.filter((supplier) => supplier.deleted === false);
   suppliersTable.innerHTML = "";
   if (suppliers && suppliers.length > 0) {
     suppliers.forEach((supplier) => {
-        const html = `
+      const html = `
             <tr>
                 <td class="fw-bold" >
                 <i class="fa-solid fa-boxes-packing mx-1" style="color: #ec5b13;"></i>
@@ -37,9 +42,8 @@ function renderSuppliers(suppliers) {
             </tr>
         `;
 
-        suppliersTable.insertAdjacentHTML("beforeend", html);
-      }
-    );
+      suppliersTable.insertAdjacentHTML("beforeend", html);
+    });
   } else {
     suppliersTable.innerHTML = `
     <tr>
@@ -157,9 +161,14 @@ suppliersTable.addEventListener("click", (e) => {
   if (deletebtn) {
     let supplier = getSupplierById(deletebtn.dataset.id);
     let purchaseOrders = db.getOrders();
-    let supplierWithPendingOrder = purchaseOrders.find(order => (order.status === "Pending" && order.supplierId === supplier.id));
-    if(supplierWithPendingOrder){
-      utils.showToast("This supplier can't be deleted becasuse it has a pending order", "error");
+    let supplierWithPendingOrder = purchaseOrders.find(
+      (order) => order.status === "Pending" && order.supplierId === supplier.id,
+    );
+    if (supplierWithPendingOrder) {
+      utils.showToast(
+        "This supplier can't be deleted becasuse it has a pending order",
+        "error",
+      );
     } else if (utils.confirmDelete(supplier.name)) {
       db.updateSupplier(deletebtn.dataset.id, { deleted: true });
       refreshTable();

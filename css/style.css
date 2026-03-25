@@ -1,6 +1,6 @@
 :root {
   /* Brand / primary */
-  --color-primary:  #f97316;
+  --color-primary: #f97316;
   --color-primary-hover: #ea6c0a;
   --color-primary-light: #fff4ed;
   --color-primary-muted: #fed7aa;
@@ -53,11 +53,11 @@
   --color-info: #3b82f6;
   --color-info-bg: #eff6ff;
   --color-info-text: #2563eb;
-
-
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -92,15 +92,15 @@ tbody td:first-child {
 
 .table > :not(caption) > * > *:last-child {
   border-right: none;
-} 
+}
 
 .edit-btn,
 .delete-btn {
-    padding: 0 !important;
+  padding: 0 !important;
 }
 
 td:has(.edit-btn) {
-    white-space: nowrap;
+  white-space: nowrap;
 }
 
 .primary-btn {
@@ -116,8 +116,8 @@ td:has(.edit-btn) {
   outline: none;
 }
 
-.add-supplier-section, 
-.add-category-section{
+.add-supplier-section,
+.add-category-section {
   display: none;
 }
 
@@ -126,7 +126,6 @@ td:has(.edit-btn) {
   scale: 1.2;
   cursor: pointer;
 }
-
 
 /* ************************** Yousef */
 .bd-placeholder-img {
@@ -149,7 +148,6 @@ td:has(.edit-btn) {
   height: 100vh;
 }
 .bi {
-  vertical-align: -0.125em;
   fill: currentColor;
 }
 .nav-scroller {
@@ -221,8 +219,6 @@ td:has(.edit-btn) {
  * Navbar
  */
 .nav-item .nav-link {
-  /* ! Haven't settled on the colors yet */
-  /* color: #373b3e; */
   padding-top: 15px;
   padding-bottom: 15px;
 }
@@ -240,4 +236,10 @@ td:has(.edit-btn) {
 
 .navbar .form-control {
   padding: 0.75rem 1rem;
+}
+#unitPrice {
+  border: none;
+}
+.hidden {
+  display: none;
 }
