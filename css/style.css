@@ -219,8 +219,6 @@ td:has(.edit-btn) {
  * Navbar
  */
 .nav-item .nav-link {
-  /* ! Haven't settled on the colors yet */
-  /* color: #373b3e; */
   padding-top: 15px;
   padding-bottom: 15px;
 }

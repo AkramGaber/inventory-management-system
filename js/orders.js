@@ -8,8 +8,11 @@ const addProdBtn = document.querySelector("#addProdBtn");
 const createOrderBtn = document.querySelector("#createBtn");
 const poForm = document.querySelector("#poForm");
 
-// TESTING
-DB.seed();
+// TESTING:
+const existingOrders = DB.getOrders();
+if (existingOrders.length === 0) {
+  DB.seed();
+}
 
 // ? Rendering supplier & product options:
 function renderSupplierOptions() {
@@ -114,7 +117,7 @@ function renderChosenProducts() {
     cellPrice.textContent = `${unitPriceElm.textContent}`;
 
     const cellTotal = document.createElement("td");
-    console.log();
+
     const totalValue =
       cellPrice.textContent.split("$")[1] * cellQuantity.textContent;
     cellTotal.textContent = `$${totalValue}`;
@@ -165,7 +168,7 @@ poForm.addEventListener("submit", (e) => {
   }
 
   const items = Array.from(itemRows).map((row) => ({
-    productId: row.dataset.id, // Ensure you store the ID somewhere or match by name
+    productId: row.dataset.id,
     quantity: parseInt(row.cells[1].textContent),
     // * Converting the string to a float that can be used for multiplication:
     unitPrice: parseFloat(row.cells[2].textContent.replace(/[^0-9.]/g, "")),
@@ -211,29 +214,57 @@ poForm.addEventListener("submit", (e) => {
 // ? Rendering the Main Table:
 function renderMainOrdersTable() {
   const mainTbody = document.querySelector("table.table-bordered tbody");
-  const orders = DB.getOrders(); // Fetches from localStorage
+  const orders = DB.getOrders();
   const suppliers = DB.getSuppliers();
 
   if (orders.length === 0) return;
 
-  mainTbody.innerHTML = ""; // Clear the "No orders found" placeholder
+  mainTbody.innerHTML = "";
 
   orders.forEach((order) => {
     const supplier = suppliers.find((s) => s.id === order.supplierId);
-    const row = `
+    // * Adding bg-color for classes based on status of the PO:
+    let badgeClass = "bg-warning";
+    if (order.status === "Received") {
+      badgeClass = "bg-success";
+    }
+    if (order.status === "Cancelled") {
+      badgeClass = "bg-danger";
+    }
+
+    const row = document.createElement("tr");
+    row.innerHTML = `
       <tr>
         <td>${order.poNumber}</td>
         <td>${supplier ? supplier.name : "Unknown"}</td>
         <td>${utils.formatDate(order.createdAt)}</td>
         <td>${utils.formatDate(order.expectedDate)}</td>
         <td>${utils.formatCurrency(order.totalValue)}</td>
-        <td><span class="badge ${order.status === "Received" ? "bg-success" : "bg-warning"}">${order.status}</span></td>
-        <td>
-           <button class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></button>
+       <td><span class="badge ${badgeClass}">${order.status}</span></td>
+        <td class="action-cell">
+          ${
+            order.status === "Pending"
+              ? `<button class="btn  me-3 btn-sm btn-success receive-btn" data-id="${order.id}"><i class="bi bi-check-lg"></i> Receive</button>
+                 <button class="btn btn-sm btn-danger cancel-btn" data-id="${order.id}"><i class="bi bi-x-lg"></i> Cancel</button>`
+              : ""
+          }
         </td>
       </tr>
     `;
-    mainTbody.insertAdjacentHTML("beforeend", row);
+    const receiveBtn = row.querySelector(".receive-btn");
+    const cancelBtn = row.querySelector(".cancel-btn");
+
+    if (receiveBtn) {
+      receiveBtn.addEventListener("click", () =>
+        handleStatusChange(order.id, "Received"),
+      );
+    }
+    if (cancelBtn) {
+      cancelBtn.addEventListener("click", () =>
+        handleStatusChange(order.id, "Cancelled"),
+      );
+    }
+    mainTbody.appendChild(row);
   });
 }
 // * To avoid multiple eventlisteners for one button:
@@ -243,13 +274,31 @@ function caller() {
   setMinDate();
 }
 
+// * Handling changes in the status in terms of DB and log updating:
+function handleStatusChange(orderId, newStatus) {
+  const actionMessage = newStatus === "Received" ? "received" : "cancelled";
+  // Updating the order
+  DB.updateOrder(orderId, {
+    status: newStatus,
+    receivedAt: newStatus === "Received" ? new Date().toISOString() : null,
+  });
+  // Logging the new action:
+  const logStatus =
+    newStatus === "Received"
+      ? utils.ACTIONS.ORDER_RECEIVED
+      : utils.ACTIONS.ORDER_CANCELLED;
+  utils.logAction(logStatus, `Order ${orderId} ${actionMessage}`);
+  // Refreshing table:
+  renderMainOrdersTable();
+  utils.showToast(`Order ${newStatus.toLowerCase()} successfully!`, "success");
+}
+
 supplierSelect.addEventListener("change", onSupplierChange);
 if (createOrderBtn) {
   createOrderBtn.addEventListener("click", caller);
 }
 //-------------------------------------------------------------------
 // Initializing the page:
-// At the bottom of orders.js
 function init() {
   caller();
   renderMainOrdersTable();
