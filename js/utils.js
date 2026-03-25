@@ -123,5 +123,6 @@ export default {
     formatCurrency, 
     showToast, 
     confirmDelete, 
-    logAction
+    logAction,
+    egpFormatter
 };
