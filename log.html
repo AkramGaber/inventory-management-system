@@ -32,11 +32,11 @@
                 <label class="form-label">Filter by Module</label>
                 <select class="form-select" id="moduleSelect">
                   <option value="all">All modules</option>
-                  <option value="products">Products</option>
-                  <option value="categories">Categories</option>
-                  <option value="suppliers">Suppliers</option>
-                  <option value="purchase-orders">Purchase Orders</option>
-                  <option value="stock-adjustments">Stock Adjustments</option>
+                  <option value="PRODUCT">Products</option>
+                  <option value="CATEGORY">Categories</option>
+                  <option value="SUPPLIER">Suppliers</option>
+                  <option value="ORDER">Purchase Orders</option>
+                  <option value="STOCK">Stock Adjustments</option>
                 </select>
               </div>
             </div>
@@ -63,13 +63,7 @@
                   </tr>
                 </thead>
                 <tbody id="tableBody">
-                  <!-- todo: If logs.length === 0, the table should be empty with a no activity logs found message -->
-                  <tr id="noLogsRow">
-                    <td class="text-center text-muted py-5" colspan="5">
-                      <i class="bi-inbox display-4 d-block mb-3"></i>
-                      No activity logs found
-                    </td>
-                  </tr>
+                  <!-- Table data should be rendered here -->
                 </tbody>
               </table>
             </div>
