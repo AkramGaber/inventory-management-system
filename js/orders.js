@@ -9,6 +9,7 @@ const createOrderBtn = document.querySelector("#createBtn");
 const poForm = document.querySelector("#poForm");
 
 // TESTING:
+// ! Condition to make sure that data isn't being overridden by the seeding each page refresh, but rather check if there is data already or not:
 const existingOrders = DB.getOrders();
 if (existingOrders.length === 0) {
   DB.seed();
@@ -16,7 +17,9 @@ if (existingOrders.length === 0) {
 
 // ? Rendering supplier & product options:
 function renderSupplierOptions() {
-  const suppliers = DB.getSuppliers();
+  // * Checking deletion status of the suppliers:
+  let suppliers = DB.getSuppliers();
+  suppliers = suppliers.filter((supplier) => supplier.deleted === false);
   supplierSelect.innerHTML = "";
 
   if (suppliers && suppliers.length > 0) {
