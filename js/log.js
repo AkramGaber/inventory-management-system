@@ -15,6 +15,7 @@ function renderTableBody() {
     selectedModule === "all"
       ? allLogs
       : allLogs.filter((log) => log.action.includes(selectedModule));
+
   // * Checking if no logs exist:
   if (filteredLogs.length === 0) {
     const html = ` <tr id="noLogsRow">
