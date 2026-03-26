@@ -42,6 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   lowStockContent = document.querySelector(".low-stock-content");
   invValueContent = document.querySelector(".inv-value-content");
+
   populate(lowStockContent, invValueContent);
 });
 const populate = (container, invContainer) => {
@@ -61,34 +62,32 @@ const populate = (container, invContainer) => {
 const renderLowStockReport = (products, container) => {
   lowStock = products.filter((prod) => prod.quantity <= prod.reorderLevel);
   if (lowStock.length === 0) {
-    container.innerHTML =
-      "<p class='text-center text-success'>All products are well stocked!</p>";
+    container.innerHTML = `<tr><td class="text-center text-success">
+      All products are well stocked!
+    </td></tr>`;
     return;
   }
-  container.insertAdjacentHTML(
-    "afterbegin",
-    `<div class="alert-low ms-5">
-              <p> 
+  container
+    .closest(".table")
+    .querySelector(".table-dark")
+    .insertAdjacentHTML(
+      "afterbegin",
+      `<tr class="alert-low ms-5">
+              <td> 
                 <i class="fa-solid fa-triangle-exclamation" style="color: rgb(255, 212, 59)"></i>
-                ${lowStock.length} item(s) at or below reorder level</p>
-            </div>`,
-  );
+                ${lowStock.length} item(s) at or below reorder level</td>
+            </tr>`,
+    );
   lowStock.forEach((prod) => {
     const status = getProductStatus(prod);
 
-    let html = `<div class="data row align-items-center text-center">
-  <p class="col">
-                ${prod.name}
-              </p>
-              <p class="col" id="data-sku">${prod.sku}</p>
-              
-              <p class="col">${prod.quantity}</p>
-              <p class="col">${prod.reorderLevel}</p>
-              <div class="col">
-                <p class="${getStatusClass(status)} btn rounded-pill">${status}</p>
-              </div>
-              
-            </div>`;
+    let html = `<tr>
+      <td>${prod.name}</td>
+      <td><code>${prod.sku}</code></td>
+      <td>${prod.quantity}</td>
+      <td>${prod.reorderLevel}</td>
+      <td><span class="badge ${getStatusClass(status) === "lstock" ? "bg-warning text-dark" : "bg-danger"}">${status}</span></td>
+    </tr>`;
     container.insertAdjacentHTML("beforeend", html);
   });
 };
@@ -112,19 +111,16 @@ const renderInventoryValue = (prods, container) => {
   container.innerHTML = "";
 
   pageProducts.forEach((prod) => {
-    let html = `<div class="data row align-items-center text-center">
-  <p class="col-2">
-                ${prod.name}
-              </p>
-              <p class="col-2" >${getCategory(prod.categoryId).name}</p>
-              
-              <p class="col-2">${prod.quantity}</p>
-              <p class="col-2">${prod.price.toLocaleString()}</p>
-              <div class="col-2">
-                <p class='col-2 text-success'>EGP ${(prod.quantity * prod.price).toLocaleString()}</p>
-              </div class="col-2">
-              <p class="col-2">${((prod.quantity / units) * 100).toFixed(1)} %</p>
-            </div>`;
+    const prodVal = prod.quantity * prod.price;
+    const pct = units > 0 ? ((prod.quantity / units) * 100).toFixed(1) : 0;
+    let html = `<tr>
+      <td>${prod.name}</td>
+      <td>${getCategory(prod.categoryId).name}</td>
+      <td>${prod.quantity}</td>
+      <td>EGP ${prod.price.toFixed(2)}</td>
+      <td class="text-success fw-bold">EGP ${prodVal.toFixed(2)}</td>
+      <td>${pct}%</td>
+    </tr>`;
     container.insertAdjacentHTML("beforeend", html);
   });
   renderPagination(prods);
@@ -183,9 +179,9 @@ const summary = () => {
   document.querySelector(".summary-adj").textContent = adj.length;
   document.querySelector(".summary-log").textContent = logs.length;
 };
-let lowbtn = document.querySelector(".low-stock");
-let invbtn = document.querySelector(".inv-value");
-let sumbtn = document.querySelector(".summary");
+let lowbtn = document.querySelector(".content.low-stock");
+let invbtn = document.querySelector(".content.inv-value");
+let sumbtn = document.querySelector(".content.summary");
 document.querySelector(".opt-low").addEventListener("click", () => {
   lowbtn.classList.remove("d-none");
   if (!invbtn.classList.contains("d-none")) {

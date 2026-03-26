@@ -11,8 +11,6 @@
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
       rel="stylesheet"
-      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
-      crossorigin="anonymous"
     />
     <link
       rel="stylesheet"
@@ -20,252 +18,190 @@
     />
     <script src="/assets/js/color-modes.js"></script>
     <link rel="stylesheet" href="/css/style.css" />
-    <style>
-      .reports-options,
-      .ul {
-        list-style: none;
-      }
-      #pagination-btns {
-        margin-right: 3rem;
-      }
-      .options {
-        background-color: var(--bs-body-bg);
-        color: var(--bs-body-color);
-        width: 14rem;
-        height: 3rem;
-      }
-      #injected {
-        background-color: var(--bs-body-bg);
-        min-height: 93.1vh;
-      }
-
-      .card {
-        border-radius: 12px;
-        padding: 1.5rem 1.5rem;
-        width: 13.8rem;
-      }
-      .istock,
-      .istock:hover {
-        background-color: #dcfce7;
-        color: #15803d;
-        font-weight: bold;
-      }
-      .lstock,
-      .lstock:hover {
-        background-color: #fef3c7;
-        color: #b45309;
-        font-weight: bold;
-      }
-      .ostock,
-      .ostock:hover {
-        background-color: #fee2e2;
-        color: #b91c1c;
-        font-weight: bold;
-      }
-      .alert-low {
-        background-color: rgb(148, 126, 66);
-        color: #ffc107;
-        border-radius: 15px;
-        padding: 5px 6px;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        width: 60%;
-      }
-      .data {
-        border: none;
-        border-bottom: 1px solid black;
-      }
-      #reorder {
-        border-radius: 15px;
-        background-color: rgb(51, 51, 210);
-        color: white;
-        padding: 8px;
-      }
-      .left,
-      .right {
-        background-color: #efefef;
-        border: 1px solid black;
-        border-radius: 15px;
-      }
-    </style>
   </head>
   <body>
-    <div id="injected">
-      <div class="header d-flex flex-column">
-        <h1>Reports & Analytics</h1>
-        <div class="opt-container container">
-          <ul
-            class="reports-options flex-wrap d-flex justify-content-around align-items-center mt-3"
-          >
-            <li>
-              <button class="btn btn-outline-secondary options opt-low">
-                <i class="fa-solid fa-triangle-exclamation"></i>Low Stock
-              </button>
-            </li>
-            <li>
-              <button class="btn btn-outline-secondary options opt-inv">
-                <i class="fa-solid fa-chart-bar"></i> Inventory Value
-              </button>
-            </li>
-            <li>
-              <button class="btn btn-outline-secondary options opt-summ">
-                <i class="fa-solid fa-list"></i> summary
-              </button>
-            </li>
-          </ul>
+    <div id="injected" class="container-fluid p-4">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h1 class="header-title">Reports & Analytics</h1>
+          <p class="text-muted">View inventory insights and stock summaries.</p>
         </div>
       </div>
-      <div class="content container low-stock">
-        <div class="cont-header">
-          <p>
-            <i
-              class="fa-solid fa-triangle-exclamation"
-              style="color: rgb(255, 212, 59)"
-            ></i>
-            Low Stock Report
-          </p>
-          <div class="row text-center">
-            <p class="col-2">PRODUCT</p>
-            <p class="col-2">SKU</p>
-            <p class="col-3">CURRENT QTY</p>
-            <p class="col-3">REORDER LEVEL</p>
-            <p class="col-2">STATUS</p>
-          </div>
-          <div class="low-stock-content">
-            <!-- inset -->
-          </div>
-        </div>
-      </div>
-      <div class="content container inv-value d-none">
-        <div
-          class="cards d-flex justify-content-between align-items-center mb-5"
-        >
-          <div
-            class="card d-flex flex-column align-items-center justify-content-center"
-          >
-            <p class="side">TOTAL VALUE</p>
-            <p id="total-value">$42,850.00</p>
-          </div>
 
-          <div
-            class="card d-flex flex-column align-items-center justify-content-center"
-          >
-            <p class="side">PRODUCTS</p>
-            <p id="prods">5</p>
-          </div>
-          <div
-            class="card d-flex flex-column align-items-center justify-content-center"
-          >
-            <p class="side">TOTAL UNITS</p>
-            <p id="units">50</p>
-          </div>
-          <div
-            class="card d-flex flex-column align-items-center justify-content-center"
-          >
-            <p class="side">AVG VALUE/PROD</p>
-            <p id="avg-val">3</p>
+      <div class="d-flex flex-wrap gap-2 mb-4">
+        <button class="btn btn-outline-secondary opt-low">
+          <i class="fa-solid fa-triangle-exclamation me-1"></i>Low Stock
+        </button>
+        <button class="btn btn-outline-secondary opt-inv">
+          <i class="fa-solid fa-chart-bar me-1"></i>Inventory Value
+        </button>
+        <button class="btn btn-outline-secondary opt-summ">
+          <i class="fa-solid fa-list me-1"></i>Summary
+        </button>
+      </div>
+
+      <div class="content low-stock">
+        <div class="card">
+          <div class="card-body">
+            <div class="low-stock-alert mb-3"></div>
+
+            <div class="table-responsive">
+              <table class="table table-striped table-bordered table-hover">
+                <thead class="table-dark">
+                  <tr>
+                    <th>PRODUCT</th>
+                    <th>SKU</th>
+                    <th>CURRENT QTY</th>
+                    <th>REORDER LEVEL</th>
+                    <th>STATUS</th>
+                  </tr>
+                </thead>
+                <tbody class="low-stock-content"></tbody>
+              </table>
+            </div>
           </div>
         </div>
-        <h3>Inventory value per product</h3>
-        <div class="row text-center">
-          <p class="col-2">PRODUCT</p>
-          <p class="col-2">CATEGORY</p>
-          <p class="col-2">QTY</p>
-          <p class="col-2">UNIT PRICE</p>
-          <p class="col-2">TOTAL VALUE</p>
-          <p class="col-2">% OR TOTAL PRODS</p>
-          <div class="inv-value-content">
-            <!-- inserting -->
+      </div>
+
+      <div class="content inv-value d-none">
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-lg-3">
+            <div class="card text-center p-3 h-100">
+              <p class="text-muted small mb-1">TOTAL VALUE</p>
+              <p id="total-value" class="fs-5 fw-bold mb-0">$0</p>
+            </div>
           </div>
-          <div class="data-footer d-flex justify-content-between">
-            <p id="pagination-results">results</p>
-            <ul
-              class="ul d-flex justify-content-around align-items-center"
-              id="pagination-btns"
+          <div class="col-6 col-lg-3">
+            <div class="card text-center p-3 h-100">
+              <p class="text-muted small mb-1">PRODUCTS</p>
+              <p id="prods" class="fs-5 fw-bold mb-0">0</p>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card text-center p-3 h-100">
+              <p class="text-muted small mb-1">TOTAL UNITS</p>
+              <p id="units" class="fs-5 fw-bold mb-0">0</p>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card text-center p-3 h-100">
+              <p class="text-muted small mb-1">AVG VALUE/PROD</p>
+              <p id="avg-val" class="fs-5 fw-bold mb-0">0</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title mb-3">Inventory Value per Product</h5>
+            <div class="table-responsive">
+              <table class="table table-striped table-bordered table-hover">
+                <thead class="table-dark">
+                  <tr>
+                    <th>PRODUCT</th>
+                    <th>CATEGORY</th>
+                    <th>QTY</th>
+                    <th>UNIT PRICE</th>
+                    <th>TOTAL VALUE</th>
+                    <th>% OF TOTAL</th>
+                  </tr>
+                </thead>
+                <tbody class="inv-value-content"></tbody>
+              </table>
+            </div>
+
+            <div
+              class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3"
             >
-              <li>
+              <p id="pagination-results" class="mb-0 text-muted small">
+                results
+              </p>
+              <div class="d-flex gap-2">
                 <button
                   id="previous-btn"
                   class="btn btn-outline-secondary btn-sm"
                 >
                   PREVIOUS
                 </button>
-              </li>
-              <li>
                 <button id="next-btn" class="btn btn-outline-secondary btn-sm">
                   NEXT
                 </button>
-              </li>
-            </ul>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-      <div class="content container summary d-none">
+
+      <div class="content summary d-none">
         <div class="row g-4">
-          <div class="left col-12 col-md-6 p-3">
-            <h3>Inventory Overview</h3>
-            <div class="d-flex justify-content-between border-bottom py-2">
-              <p>Total Products</p>
-              <p class="Overview-tot-prod">5</p>
-            </div>
-            <div class="d-flex justify-content-between border-bottom py-2">
-              <p>Total Inventory Value</p>
-              <p class="Overview-tot-inv-val">5</p>
-            </div>
-            <div class="d-flex justify-content-between border-bottom py-2">
-              <p>Categories</p>
-              <p class="Overview-cat">5</p>
-            </div>
-            <div class="d-flex justify-content-between border-bottom py-2">
-              <p>Suppliers</p>
-              <p class="Overview-supp">5</p>
-            </div>
-            <div class="d-flex justify-content-between border-bottom py-2">
-              <p>Low Stock Items</p>
-              <p class="Overview-lowStock">5</p>
-            </div>
-            <div class="d-flex justify-content-between border-bottom py-2">
-              <p>Out of Stock</p>
-              <p class="Overview-outStock">5</p>
+          <div class="col-12 col-md-6">
+            <div class="card h-100">
+              <div class="card-body">
+                <h5 class="card-title mb-3">Inventory Overview</h5>
+                <div class="d-flex justify-content-between border-bottom py-2">
+                  <span>Total Products</span>
+                  <span class="fw-bold Overview-tot-prod">—</span>
+                </div>
+                <div class="d-flex justify-content-between border-bottom py-2">
+                  <span>Total Inventory Value</span>
+                  <span class="fw-bold Overview-tot-inv-val">—</span>
+                </div>
+                <div class="d-flex justify-content-between border-bottom py-2">
+                  <span>Categories</span>
+                  <span class="fw-bold Overview-cat">—</span>
+                </div>
+                <div class="d-flex justify-content-between border-bottom py-2">
+                  <span>Suppliers</span>
+                  <span class="fw-bold Overview-supp">—</span>
+                </div>
+                <div class="d-flex justify-content-between border-bottom py-2">
+                  <span>Low Stock Items</span>
+                  <span class="fw-bold text-warning Overview-lowStock">—</span>
+                </div>
+                <div class="d-flex justify-content-between py-2">
+                  <span>Out of Stock</span>
+                  <span class="fw-bold text-danger Overview-outStock">—</span>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="right col-12 col-md-6 p-3">
-            <h3>Operations Summary</h3>
-            <div class="d-flex justify-content-between border-bottom py-2">
-              <p>Total Purchase Orders</p>
-              <p class="summary-PO">5</p>
-            </div>
-            <div class="d-flex justify-content-between border-bottom py-2">
-              <p>Pending POs</p>
-              <p class="summary-pending">5</p>
-            </div>
-            <div class="d-flex justify-content-between border-bottom py-2">
-              <p>Received POs</p>
-              <p class="summary-received">5</p>
-            </div>
-            <div class="d-flex justify-content-between border-bottom py-2">
-              <p>Cancelled POs</p>
-              <p class="summary-cancelled">5</p>
-            </div>
-            <div class="d-flex justify-content-between border-bottom py-2">
-              <p>Stock Adjustments</p>
-              <p class="summary-adj">5</p>
-            </div>
-            <div class="d-flex justify-content-between border-bottom py-2">
-              <p>Activity Log Entries</p>
-              <p class="summary-log">5</p>
+
+          <div class="col-12 col-md-6">
+            <div class="card h-100">
+              <div class="card-body">
+                <h5 class="card-title mb-3">Operations Summary</h5>
+                <div class="d-flex justify-content-between border-bottom py-2">
+                  <span>Total Purchase Orders</span>
+                  <span class="fw-bold summary-PO">—</span>
+                </div>
+                <div class="d-flex justify-content-between border-bottom py-2">
+                  <span>Pending POs</span>
+                  <span class="fw-bold text-warning summary-pending">—</span>
+                </div>
+                <div class="d-flex justify-content-between border-bottom py-2">
+                  <span>Received POs</span>
+                  <span class="fw-bold text-success summary-received">—</span>
+                </div>
+                <div class="d-flex justify-content-between border-bottom py-2">
+                  <span>Cancelled POs</span>
+                  <span class="fw-bold text-danger summary-cancelled">—</span>
+                </div>
+                <div class="d-flex justify-content-between border-bottom py-2">
+                  <span>Stock Adjustments</span>
+                  <span class="fw-bold summary-adj">—</span>
+                </div>
+                <div class="d-flex justify-content-between py-2">
+                  <span>Activity Log Entries</span>
+                  <span class="fw-bold summary-log">—</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-      crossorigin="anonymous"
-    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="./js/navbar.js" type="module"></script>
     <script src="./js/reports.js" type="module"></script>
   </body>
