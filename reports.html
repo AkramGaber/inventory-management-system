@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reports</title>
+    <script
+      src="https://kit.fontawesome.com/8d7557c58b.js"
+      crossorigin="anonymous"
+    ></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+    <script src="/assets/js/color-modes.js"></script>
+    <link rel="stylesheet" href="/css/style.css" />
+    <style>
+      .reports-options,
+      .ul {
+        list-style: none;
+      }
+      #pagination-btns {
+        margin-right: 3rem;
+      }
+      .options {
+        background-color: var(--bs-body-bg);
+        color: var(--bs-body-color);
+        width: 14rem;
+        height: 3rem;
+      }
+      #injected {
+        background-color: var(--bs-body-bg);
+        min-height: 93.1vh;
+      }
+
+      .card {
+        border-radius: 12px;
+        padding: 1.5rem 1.5rem;
+        width: 13.8rem;
+      }
+      .istock,
+      .istock:hover {
+        background-color: #dcfce7;
+        color: #15803d;
+        font-weight: bold;
+      }
+      .lstock,
+      .lstock:hover {
+        background-color: #fef3c7;
+        color: #b45309;
+        font-weight: bold;
+      }
+      .ostock,
+      .ostock:hover {
+        background-color: #fee2e2;
+        color: #b91c1c;
+        font-weight: bold;
+      }
+      .alert-low {
+        background-color: rgb(148, 126, 66);
+        color: #ffc107;
+        border-radius: 15px;
+        padding: 5px 6px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 60%;
+      }
+      .data {
+        border: none;
+        border-bottom: 1px solid black;
+      }
+      #reorder {
+        border-radius: 15px;
+        background-color: rgb(51, 51, 210);
+        color: white;
+        padding: 8px;
+      }
+      .left,
+      .right {
+        background-color: #efefef;
+        border: 1px solid black;
+        border-radius: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="injected">
+      <div class="header d-flex flex-column">
+        <h1>Reports & Analytics</h1>
+        <div class="opt-container container">
+          <ul
+            class="reports-options flex-wrap d-flex justify-content-around align-items-center mt-3"
+          >
+            <li>
+              <button class="btn btn-outline-secondary options opt-low">
+                <i class="fa-solid fa-triangle-exclamation"></i>Low Stock
+              </button>
+            </li>
+            <li>
+              <button class="btn btn-outline-secondary options opt-inv">
+                <i class="fa-solid fa-chart-bar"></i> Inventory Value
+              </button>
+            </li>
+            <li>
+              <button class="btn btn-outline-secondary options opt-summ">
+                <i class="fa-solid fa-list"></i> summary
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="content container low-stock">
+        <div class="cont-header">
+          <p>
+            <i
+              class="fa-solid fa-triangle-exclamation"
+              style="color: rgb(255, 212, 59)"
+            ></i>
+            Low Stock Report
+          </p>
+          <div class="row text-center">
+            <p class="col-2">PRODUCT</p>
+            <p class="col-2">SKU</p>
+            <p class="col-3">CURRENT QTY</p>
+            <p class="col-3">REORDER LEVEL</p>
+            <p class="col-2">STATUS</p>
+          </div>
+          <div class="low-stock-content">
+            <!-- inset -->
+          </div>
+        </div>
+      </div>
+      <div class="content container inv-value d-none">
+        <div
+          class="cards d-flex justify-content-between align-items-center mb-5"
+        >
+          <div
+            class="card d-flex flex-column align-items-center justify-content-center"
+          >
+            <p class="side">TOTAL VALUE</p>
+            <p id="total-value">$42,850.00</p>
+          </div>
+
+          <div
+            class="card d-flex flex-column align-items-center justify-content-center"
+          >
+            <p class="side">PRODUCTS</p>
+            <p id="prods">5</p>
+          </div>
+          <div
+            class="card d-flex flex-column align-items-center justify-content-center"
+          >
+            <p class="side">TOTAL UNITS</p>
+            <p id="units">50</p>
+          </div>
+          <div
+            class="card d-flex flex-column align-items-center justify-content-center"
+          >
+            <p class="side">AVG VALUE/PROD</p>
+            <p id="avg-val">3</p>
+          </div>
+        </div>
+        <h3>Inventory value per product</h3>
+        <div class="row text-center">
+          <p class="col-2">PRODUCT</p>
+          <p class="col-2">CATEGORY</p>
+          <p class="col-2">QTY</p>
+          <p class="col-2">UNIT PRICE</p>
+          <p class="col-2">TOTAL VALUE</p>
+          <p class="col-2">% OR TOTAL PRODS</p>
+          <div class="inv-value-content">
+            <!-- inserting -->
+          </div>
+          <div class="data-footer d-flex justify-content-between">
+            <p id="pagination-results">results</p>
+            <ul
+              class="ul d-flex justify-content-around align-items-center"
+              id="pagination-btns"
+            >
+              <li>
+                <button
+                  id="previous-btn"
+                  class="btn btn-outline-secondary btn-sm"
+                >
+                  PREVIOUS
+                </button>
+              </li>
+              <li>
+                <button id="next-btn" class="btn btn-outline-secondary btn-sm">
+                  NEXT
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="content container summary d-none">
+        <div class="row g-4">
+          <div class="left col-12 col-md-6 p-3">
+            <h3>Inventory Overview</h3>
+            <div class="d-flex justify-content-between border-bottom py-2">
+              <p>Total Products</p>
+              <p class="Overview-tot-prod">5</p>
+            </div>
+            <div class="d-flex justify-content-between border-bottom py-2">
+              <p>Total Inventory Value</p>
+              <p class="Overview-tot-inv-val">5</p>
+            </div>
+            <div class="d-flex justify-content-between border-bottom py-2">
+              <p>Categories</p>
+              <p class="Overview-cat">5</p>
+            </div>
+            <div class="d-flex justify-content-between border-bottom py-2">
+              <p>Suppliers</p>
+              <p class="Overview-supp">5</p>
+            </div>
+            <div class="d-flex justify-content-between border-bottom py-2">
+              <p>Low Stock Items</p>
+              <p class="Overview-lowStock">5</p>
+            </div>
+            <div class="d-flex justify-content-between border-bottom py-2">
+              <p>Out of Stock</p>
+              <p class="Overview-outStock">5</p>
+            </div>
+          </div>
+          <div class="right col-12 col-md-6 p-3">
+            <h3>Operations Summary</h3>
+            <div class="d-flex justify-content-between border-bottom py-2">
+              <p>Total Purchase Orders</p>
+              <p class="summary-PO">5</p>
+            </div>
+            <div class="d-flex justify-content-between border-bottom py-2">
+              <p>Pending POs</p>
+              <p class="summary-pending">5</p>
+            </div>
+            <div class="d-flex justify-content-between border-bottom py-2">
+              <p>Received POs</p>
+              <p class="summary-received">5</p>
+            </div>
+            <div class="d-flex justify-content-between border-bottom py-2">
+              <p>Cancelled POs</p>
+              <p class="summary-cancelled">5</p>
+            </div>
+            <div class="d-flex justify-content-between border-bottom py-2">
+              <p>Stock Adjustments</p>
+              <p class="summary-adj">5</p>
+            </div>
+            <div class="d-flex justify-content-between border-bottom py-2">
+              <p>Activity Log Entries</p>
+              <p class="summary-log">5</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script src="./js/navbar.js" type="module"></script>
+    <script src="./js/reports.js" type="module"></script>
+  </body>
+</html>
