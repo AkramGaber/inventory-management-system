@@ -1,18 +1,19 @@
 import DB from "./db.js";
 import utils from "./utils.js";
 const {  
+    ACTIONS,
     generateNextId,  
     showToast, 
     confirmDelete, 
     logAction } = utils;
 import { injectPageContent } from "./navbar.js";
-import { injectPageContent } from "./navbar.js";
+
 
 //^ Dom Selectors:
 const AddCategoryBtn = document.querySelector(".add-category-btn");
 const dialog = document.querySelector("dialog");
 const submitNewCategory = document.querySelector(".submit-new-category");
-const closeDialogBtn = document.querySelector(".btn-close");
+const closeDialogBtn = document.querySelector("#dialog-close");
 const cancelBtn = document.querySelector(".cancel-btn");
 const categoriesTable = document.querySelector("tbody");
 const categoryNameInput = document.querySelector("#category-name");
@@ -157,7 +158,7 @@ cancelBtn.addEventListener("click", () => {
 });
 
 closeDialogBtn.addEventListener("click", () => {
-  closeDialog();
+  dialog.close();
 });
 
 //^ Table category Delegation
@@ -181,7 +182,6 @@ categoriesTable.addEventListener("click", (e) => {
   }
 });
 
-//! I need to see if I could use updateCategory instead of this function:
 //^ getCategoryById function
 function getCategoryById(id) {
   const categories = DB.getCategories();
