@@ -152,6 +152,16 @@ const DB = {
   //* SEED DATA *
   //* ALL IDs, SKUs, FKs, and values
   seed() {
+    //~ only seed if ALL collections are empty, never otherwise
+    // if(this.getCategories().length > 0 ||
+    //    this.getAdjustments().length > 0 ||
+    //    this.getProducts().length > 0 || 
+    //    this.getSuppliers().length > 0 ||
+    //    this.getOrders().length > 0 ||
+    //    this.getLog().length > 0) {
+    //     console.log("Data already exists, skipping seed!");
+    //     return;
+    //    }
     //~ Categories
     this.saveCategories([
       {
@@ -678,5 +688,7 @@ const DB = {
     console.warn("ALL IMS DATA deleted from the localStorage!");
   },
 };
+
+// DB.seed();
 
 export default DB;
