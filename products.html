@@ -181,14 +181,14 @@
         min-height: 300px;
       }
       #edit {
-        background-color: #b27555;
+        /* background-color: #b27555; */
         border-radius: 12px;
         margin-right: 0.25rem;
         color: white;
         width: 4rem;
       }
       #delete {
-        background-color: red;
+        /* background-color: red; */
         border-radius: 12px;
         margin-right: 0.25rem;
         color: white;
@@ -451,31 +451,39 @@
         </div>
 
         <div
-          class="cards d-flex justify-content-between align-items-center mb-5"
+          class="cards d-flex justify-content-between align-items-center mb-5 row"
         >
-          <div
-            class="card d-flex flex-column align-items-center justify-content-center"
-          >
-            <p class="side">TOTAL PRODUCTS</p>
-            <p id="total-prods">1,248</p>
+          <div class="col-6 col-lg-3">
+            <div
+              class="card d-flex flex-column align-items-center justify-content-center"
+            >
+              <p class="side">TOTAL PRODUCTS</p>
+              <p id="total-prods">1,248</p>
+            </div>
           </div>
-          <div
-            class="card d-flex flex-column align-items-center justify-content-center"
-          >
-            <p class="side">LOW STOCK</p>
-            <p id="low-stock">12</p>
+          <div class="col-6 col-lg-3">
+            <div
+              class="card d-flex flex-column align-items-center justify-content-center"
+            >
+              <p class="side">LOW STOCK</p>
+              <p id="low-stock">12</p>
+            </div>
           </div>
-          <div
-            class="card d-flex flex-column align-items-center justify-content-center"
-          >
-            <p class="side">OUT OF STOCK</p>
-            <p id="out-stock">3</p>
+          <div class="col-6 col-lg-3">
+            <div
+              class="card d-flex flex-column align-items-center justify-content-center"
+            >
+              <p class="side">OUT OF STOCK</p>
+              <p id="out-stock">3</p>
+            </div>
           </div>
-          <div
-            class="card d-flex flex-column align-items-center justify-content-center"
-          >
-            <p class="side">TOTAL VALUE</p>
-            <p id="total-value">$42,850.00</p>
+          <div class="col-6 col-lg-3">
+            <div
+              class="card d-flex flex-column align-items-center justify-content-center"
+            >
+              <p class="side">TOTAL VALUE</p>
+              <p id="total-value">$42,850.00</p>
+            </div>
           </div>
         </div>
         <div class="options mb-5">
@@ -505,14 +513,14 @@
             </select>
           </div>
         </div>
-
+        <!-- col-6 col-lg-3 -->
         <div class="data-header row text-center fw-bold">
-          <p class="col">SKU</p>
-          <p class="col">PRODUCT NAME</p>
-          <p class="col">CATEGORY</p>
-          <p class="col">STOCK LEVEL</p>
-          <p class="col">STATUS</p>
-          <p class="col">ACTION</p>
+          <p class="col-2">SKU</p>
+          <p class="col-2">PRODUCT NAME</p>
+          <p class="col-2">CATEGORY</p>
+          <p class="col-2">IN STOCK</p>
+          <p class="col-2">STATUS</p>
+          <p class="col-2">ACTION</p>
         </div>
         <div class="datarows">
           <!-- /////////////////// -->
@@ -520,8 +528,19 @@
         <div class="data-footer d-flex justify-content-between">
           <p id="pagination-results">results</p>
           <ul class="ul" id="pagination-btns">
-            <li><button id="previous-btn">PREVIOUS</button></li>
-            <li><button id="next-btn">NEXT</button></li>
+            <li>
+              <button
+                class="btn btn-outline-secondary btn-sm"
+                id="previous-btn"
+              >
+                PREVIOUS
+              </button>
+            </li>
+            <li>
+              <button class="btn btn-outline-secondary btn-sm" id="next-btn">
+                NEXT
+              </button>
+            </li>
           </ul>
         </div>
       </div>

@@ -179,22 +179,22 @@ let renderProducts = (products) => {
     }
     const status = getProductStatus(prod);
     let html = `<div class="data row align-items-center text-center">
-              <p class="col" id="data-sku">${prod.sku}</p>
-              <p class="col">
+              <p class="col-2" id="data-sku">${prod.sku}</p>
+              <p class="col-2">
                 <i
                   class="fa-regular fa-image"
                   style="color: rgb(228, 181, 24)"
                 ></i>
                 ${prod.name}
               </p>
-              <p class="col">${getCategory(prod.categoryId).name}</p>
-              <p class="col">${prod.quantity} units</p>
-              <div class="col">
+              <p class="col-2">${getCategory(prod.categoryId).name}</p>
+              <p class="col-2">${prod.quantity} units</p>
+              <div class="col-2">
                 <p class="${getStatusClass(status)} btn rounded-pill">${status}</p>
               </div>
-              <div class="col">
-              <button id="edit">edit</butoon>
-              <button id="delete">delete</butoon>
+              <div class="col-2">
+              <button title="Edit" id="edit"><i class="fa-regular fa-pen-to-square" style="color:#94A3B8"></i></butoon>
+              <button title="Delete" id="delete"><i class="fa-regular fa-trash-can" style="color:#94A3B8"></i></butoon>
               </div>
             </div>`;
     div.insertAdjacentHTML("beforeend", html);
