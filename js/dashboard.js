@@ -44,7 +44,7 @@ function getInventoryValue(){
         value += product.price * product.quantity;
     });
 
-    return utils.egpFormatter.format(value);
+    return utils.formatCurrency(value);
 }
 
 productsNumber.textContent = db.getProducts().length;

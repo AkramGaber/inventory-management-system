@@ -94,6 +94,23 @@
       .btn-danger-custom:active {
         background-color: var(--color-danger-text) !important;
       }
+
+      [data-bs-theme="dark"] .btn-outline-primary {
+        --bs-btn-color: var(--color-text-secondary);
+        --bs-btn-border-color: var(--color-border);
+        --bs-btn-hover-bg: var(--color-surface-hover);
+        --bs-btn-hover-color: var(--color-primary);
+        --bs-btn-hover-border-color: var(--color-primary);
+        --bs-btn-active-bg: var(--color-surface);
+        --bs-btn-active-color: var(--color-primary);
+        --bs-btn-active-border-color: var(--color-primary);
+      }
+
+      [data-bs-theme="dark"] .qa-new-product:hover i,
+      [data-bs-theme="dark"] .qa-new-PO:hover i,
+      [data-bs-theme="dark"] .qa-adjust:hover i {
+        color: var(--color-primary);
+      }
     </style>
   </head>
   <body>
