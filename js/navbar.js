@@ -227,7 +227,7 @@ function renderLayout() {
           </div>
         </div>
         <!-- !This is for the main content (injected by page-specific JS) -->
-        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4" id="page-content-wrapper"></main>
+        <main class="col-md-9 ms-sm-auto col-lg-10 p-0" id="page-content-wrapper"></main>
 
       </div>
     </div>`;
