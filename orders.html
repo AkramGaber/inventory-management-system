@@ -29,7 +29,7 @@
           <button
             id="createBtn"
             type="button"
-            class="btn btn-primary"
+            class="btn primary-btn"
             data-bs-toggle="modal"
             data-bs-target="#createOrderModal"
           >
@@ -40,8 +40,8 @@
         <div class="card">
           <div class="card-body">
             <div class="table-responsive">
-              <table class="table table-striped table-bordered table-hover">
-                <thead class="table-dark">
+              <table class="table table-striped table-hover">
+                <thead class="table-light">
                   <tr>
                     <th>Order ID</th>
                     <th>Supplier</th>
@@ -52,7 +52,7 @@
                     <th>Actions</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody id="tableBody">
                   <tr>
                     <td colspan="7" class="text-center text-muted">
                       No purchase orders found
@@ -184,12 +184,12 @@
             <div class="modal-footer">
               <button
                 type="button"
-                class="btn btn-secondary"
+                class="btn btn-light"
                 data-bs-dismiss="modal"
               >
                 Cancel
               </button>
-              <button id="addOrderBtn" type="submit" class="btn btn-primary">
+              <button id="addOrderBtn" type="submit" class="btn primary-btn">
                 Create Order
               </button>
             </div>

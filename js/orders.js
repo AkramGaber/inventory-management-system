@@ -216,7 +216,7 @@ poForm.addEventListener("submit", (e) => {
 
 // ? Rendering the Main Table:
 function renderMainOrdersTable() {
-  const mainTbody = document.querySelector("table.table-bordered tbody");
+  const mainTbody = document.querySelector("#tableBody");
   const orders = DB.getOrders();
   const suppliers = DB.getSuppliers();
 

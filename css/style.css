@@ -1,7 +1,7 @@
 /* importing fonts */
-@import url('https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&family=DM+Mono:wght@400;500&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&family=DM+Mono:wght@400;500&display=swap");
 /* Ligth theme variables */
-:root, 
+:root,
 [data-bs-theme="light"] {
   /* Brand / primary */
   --color-primary: #f97316;
@@ -83,7 +83,7 @@
   --color-input-border-error: #ef4444;
   --color-input-placeholder: #94a3b8;
   --color-input-shadow-focus: rgba(249, 115, 22, 0.12);
-  --color-input-shadow-error: rgba(239, 68, 68, 0.10);
+  --color-input-shadow-error: rgba(239, 68, 68, 0.1);
 
   /* Modal Dialog */
   --color-overlay: rgba(15, 23, 42, 0.55);
@@ -92,132 +92,136 @@
 
   /* Shadows */
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.10), 0 2px 6px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.06);
   --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
   --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.16);
 
   /* Typography scaling */
-  --font-sans: 'Public Sans', sans-serif;
-  --font-mono: 'DM Mono', monospace; /* for SKUs and IDs in tabels*/
- 
-  --text-xs:   0.6875rem; /* 11px — labels, badges, hints  */
-  --text-sm:   0.8125rem; /* 13px — table data, form labels */
-  --text-base: 0.875rem;  /* 14px — body default */
-  --text-md:   0.9375rem; /* 15px — slightly larger body */
-  --text-lg:   1.125rem;  /* 18px — modal titles */
-  --text-xl:   1.5rem;    /* 24px — section titles */
-  --text-2xl:  1.75rem;   /* 28px — page headings */
-  --text-3xl:  2.25rem;   /* 36px — stat card numbers */
+  --font-sans: "Public Sans", sans-serif;
+  --font-mono: "DM Mono", monospace; /* for SKUs and IDs in tabels*/
+
+  --text-xs: 0.6875rem; /* 11px — labels, badges, hints  */
+  --text-sm: 0.8125rem; /* 13px — table data, form labels */
+  --text-base: 0.875rem; /* 14px — body default */
+  --text-md: 0.9375rem; /* 15px — slightly larger body */
+  --text-lg: 1.125rem; /* 18px — modal titles */
+  --text-xl: 1.5rem; /* 24px — section titles */
+  --text-2xl: 1.75rem; /* 28px — page headings */
+  --text-3xl: 2.25rem; /* 36px — stat card numbers */
 
   /* Font weights */
-  --weight-light:  300;  /* light descriptive text  */
-  --weight-normal: 400;  /* body text default        */
-  --weight-medium: 500;  /* nav links, form labels   */
-  --weight-semi:   600;  /* buttons, column headers  */
-  --weight-bold:   700;  /* page titles, card names  */
- 
-  /* Line heights */
-  --leading-tight: 1.2;  /* headings & compact */
-  --leading-snug:  1.4;  /* subheadings */
-  --leading-base:  1.6;  /* body text comfortable */
+  --weight-light: 300; /* light descriptive text  */
+  --weight-normal: 400; /* body text default        */
+  --weight-medium: 500; /* nav links, form labels   */
+  --weight-semi: 600; /* buttons, column headers  */
+  --weight-bold: 700; /* page titles, card names  */
 
- 
+  /* Line heights */
+  --leading-tight: 1.2; /* headings & compact */
+  --leading-snug: 1.4; /* subheadings */
+  --leading-base: 1.6; /* body text comfortable */
+
   /* Spacing Scale */
-  --space-xs:  0.25rem;  /* 4px  — icon gaps, tiny nudges */
-  --space-sm:  0.5rem;   /* 8px  — between inline elements */
-  --space-md:  1rem;     /* 16px — standard padding */
-  --space-lg:  1.5rem;   /* 24px — section padding */
-  --space-xl:  2rem;     /* 32px — page-level padding */
-  --space-2xl: 3rem;     /* 48px — large section gaps */
- 
+  --space-xs: 0.25rem; /* 4px  — icon gaps, tiny nudges */
+  --space-sm: 0.5rem; /* 8px  — between inline elements */
+  --space-md: 1rem; /* 16px — standard padding */
+  --space-lg: 1.5rem; /* 24px — section padding */
+  --space-xl: 2rem; /* 32px — page-level padding */
+  --space-2xl: 3rem; /* 48px — large section gaps */
+
   /* Border Radius */
-  --radius-sm:   0.375rem;  /* 6px  */
-  --radius-md:   0.5rem;    /* 8px  */
-  --radius-lg:   0.75rem;   /* 12px */
-  --radius-xl:   1rem;      /* 16px */
+  --radius-sm: 0.375rem; /* 6px  */
+  --radius-md: 0.5rem; /* 8px  */
+  --radius-lg: 0.75rem; /* 12px */
+  --radius-xl: 1rem; /* 16px */
   --radius-full: 9999px;
- 
+
   /* Transitions */
   --transition-fast: 0.15s ease;
   --transition-base: 0.2s ease;
   --transition-slow: 0.3s ease;
- 
+
   /* Z-index Layers */
-  --z-dropdown: 100;  /* dropdowns float above content */
-  --z-topbar:   300;  /* sticky topbar above dropdowns */
-  --z-sidebar:  400;  /* sidebar above topbar on mobile */
-  --z-modal:    500;  /* dialogs above everything */
-  --z-toast:    600;  /* toasts above modals */
+  --z-dropdown: 100; /* dropdowns float above content */
+  --z-topbar: 300; /* sticky topbar above dropdowns */
+  --z-sidebar: 400; /* sidebar above topbar on mobile */
+  --z-modal: 500; /* dialogs above everything */
+  --z-toast: 600; /* toasts above modals */
 }
 
 /* DARK MODE VARIABLES */
 [data-bs-theme="dark"] {
-  --color-primary:       #f97316;
+  --color-primary: #f97316;
   --color-primary-hover: #fb923c;
   --color-primary-light: #431407; /* inverted — dark bg for orange badges */
   --color-primary-muted: #7c2d12; /* inverted — darker muted orange */
-  --color-primary-dark:  #fdba74; /* inverted — lighter text on dark fills */
-  --shadow-primary:      0 4px 12px rgba(249, 115, 22, 0.25); /* softer in dark */
- 
-  --color-page-bg:       #0f172a;
-  --color-topbar-bg:     #1e293b; /* slightly lighter than page bg */
-  --color-topbar-border: #334155; 
- 
-  --color-surface:       #1e293b;
+  --color-primary-dark: #fdba74; /* inverted — lighter text on dark fills */
+  --shadow-primary: 0 4px 12px rgba(249, 115, 22, 0.25); /* softer in dark */
+
+  --color-page-bg: #0f172a;
+  --color-topbar-bg: #1e293b; /* slightly lighter than page bg */
+  --color-topbar-border: #334155;
+
+  --color-surface: #1e293b;
   --color-surface-hover: #253347; /* slightly lighter on hover */
-  --color-border:        #334155; /* visible border on dark surface */
-  --color-border-light:  #1e293b; /* subtle divider inside cards */
+  --color-border: #334155; /* visible border on dark surface */
+  --color-border-light: #1e293b; /* subtle divider inside cards */
   --color-border-dashed: #475569; /* dashed borders need to be stronger */
- 
-  --color-text-primary:   #f1f5f9; /* near-white for headings */
+
+  --color-text-primary: #f1f5f9; /* near-white for headings */
   --color-text-secondary: #94a3b8; /* slate for body text */
-  --color-text-muted:     #64748b; /* dimmer slate for hints */
-  --color-text-disabled:  #334155; /* very dark — barely visible */
-  --color-text-inverse:   #0f172a; /* dark text on light backgrounds */
-  --color-text-link:      #fb923c; /* slightly lighter orange link */
- 
+  --color-text-muted: #64748b; /* dimmer slate for hints */
+  --color-text-disabled: #334155; /* very dark — barely visible */
+  --color-text-inverse: #0f172a; /* dark text on light backgrounds */
+  --color-text-link: #fb923c; /* slightly lighter orange link */
+
   /* Semantic again! */
-  --color-success-bg:     #052e16; /* deep dark green */
-  --color-success-text:   #4ade80; /* bright green text on dark bg */
+  --color-success-bg: #052e16; /* deep dark green */
+  --color-success-text: #4ade80; /* bright green text on dark bg */
   --color-success-border: #166534; /* medium green border */
- 
-  --color-warning-bg:     #1c1400; /* deep dark amber  */
-  --color-warning-text:   #fcd34d; /* bright amber text */
+
+  --color-warning-bg: #1c1400; /* deep dark amber  */
+  --color-warning-text: #fcd34d; /* bright amber text */
   --color-warning-border: #92400e; /* medium amber border */
- 
-  --color-danger-bg:      #1c0505; /* deep dark red */
-  --color-danger-text:    #f87171; /* bright red text */
-  --color-danger-border:  #7f1d1d; /* medium red border */
- 
-  --color-info-bg:        #0c1a3a; /* deep dark blue */
-  --color-info-text:      #60a5fa; /* bright blue text */
-  --color-info-border:    #1e3a8a; /* medium blue border */
- 
+
+  --color-danger-bg: #1c0505; /* deep dark red */
+  --color-danger-text: #f87171; /* bright red text */
+  --color-danger-border: #7f1d1d; /* medium red border */
+
+  --color-info-bg: #0c1a3a; /* deep dark blue */
+  --color-info-text: #60a5fa; /* bright blue text */
+  --color-info-border: #1e3a8a; /* medium blue border */
+
   /* Table inverts to match the dark surface/border system. */
-  --color-table-header-bg:   #253347; /* darker than card surface */
+  --color-table-header-bg: #253347; /* darker than card surface */
   --color-table-header-text: #94a3b8; /* muted — secondary info */
-  --color-table-row-bg:      #1e293b; /* same as card surface */
-  --color-table-row-hover:   #253347; /* slightly lighter on hover */
-  --color-table-border:      #334155; /* same as global dark border */
-  --color-table-text:        #94a3b8; /* slate for table data */
+  --color-table-row-bg: #1e293b; /* same as card surface */
+  --color-table-row-hover: #253347; /* slightly lighter on hover */
+  --color-table-border: #334155; /* same as global dark border */
+  --color-table-text: #94a3b8; /* slate for table data */
   --color-table-text-strong: #f1f5f9; /* near-white for first column */
- 
+
   /* Inputs */
-  --color-input-bg:           #0f172a;
-  --color-input-border:       #334155;
-  --color-input-placeholder:  #475569; /* darker placeholder in dark mode */
-  --color-input-shadow-focus: rgba(249, 115, 22, 0.15); /* slightly more visible */
- 
-  --color-overlay:      rgba(0, 0, 0, 0.70);
-  --color-modal-bg:     #1e293b;
+  --color-input-bg: #0f172a;
+  --color-input-border: #334155;
+  --color-input-placeholder: #475569; /* darker placeholder in dark mode */
+  --color-input-shadow-focus: rgba(
+    249,
+    115,
+    22,
+    0.15
+  ); /* slightly more visible */
+
+  --color-overlay: rgba(0, 0, 0, 0.7);
+  --color-modal-bg: #1e293b;
   --color-modal-border: #334155;
- 
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.30);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.40);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.45);
-  --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.50);
+  --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.5);
 }
- 
+
 /* Reseting margin, padding and box-sizing -> border box */
 
 *,
@@ -228,18 +232,22 @@
   box-sizing: border-box;
 }
 body {
+  overflow-x: hidden;
   min-height: 100vh;
   font-family: var(--font-sans);
   font-size: var(--text-base);
   color: var(--color-text-primary);
   background-color: var(--color-page-bg);
-  
-  transition: background-color var(--transition-slow), 
-              color var(--transition-slow);
+
+  transition:
+    background-color var(--transition-slow),
+    color var(--transition-slow);
 }
 
 /* Layout: (sidebar + main Content) */
-.main-cont {padding: 0;}
+.main-cont {
+  padding: 0;
+}
 
 /* sidebar */
 .sidebar {
@@ -255,8 +263,9 @@ body {
   padding: 10px var(--space-md);
   border-radius: var(--radius-md);
   margin: 2px var(--space-sm);
-  transition: background var(--transition-fast),
-              color var(--transition-fast);
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
   display: flex;
   align-items: center;
   gap: var(--space-sm);
@@ -280,11 +289,9 @@ body {
   flex-shrink: 0;
 }
 
-
 .offcanvas-body {
   background: var(--color-sidebar-bg) !important;
 }
-
 
 .offcanvas-header {
   background: var(--color-sidebar-bg) !important;
@@ -308,10 +315,8 @@ body {
   font-weight: var(--weight-bold);
   font-size: var(--text-md) !important;
   color: var(--color-sidebar-text-active);
-  padding-top:    0.75rem;
+  padding-top: 0.75rem;
   padding-bottom: 0.75rem;
-  background-color: rgba(0, 0, 0, 0.25);
-  box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.25);
 }
 
 /* Page Header */
@@ -322,18 +327,17 @@ body {
 }
 
 .header-title {
-  font-size:   var(--text-2xl);
+  font-size: var(--text-2xl);
   font-weight: var(--weight-bold);
-  color:       var(--color-text-primary);
+  color: var(--color-text-primary);
   line-height: var(--leading-tight);
 }
- 
+
 .header-section p {
   font-size: var(--text-sm);
-  color:     var(--color-text-secondary);
-  margin:    0;
+  color: var(--color-text-secondary);
+  margin: 0;
 }
-
 
 /* Buttons */
 .primary-btn {
@@ -345,9 +349,10 @@ body {
   border-radius: var(--radius-md);
   border-radius: var(--radius-md);
   padding: 0.5rem 1.25rem;
-  transition: background var(--transition-fast),
-              box-shadow var(--transition-fast),
-              transform var(--transition-fast);
+  transition:
+    background var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
 }
 
 .primary-btn:hover,
@@ -357,22 +362,33 @@ body {
   color: #ffffff !important;
 }
 
-.primary-btn:active { transform: scale(0.98); }
+.primary-btn:active {
+  transform: scale(0.98);
+}
 
 .edit-btn,
 .delete-btn {
-  padding:    0 4px !important;
-  color:      var(--color-text-muted);
+  padding: 0 4px !important;
+  color: var(--color-text-muted);
   background: transparent;
-  border:     none;
-  transition: color     var(--transition-fast),
-              transform var(--transition-fast);
+  border: none;
+  transition:
+    color var(--transition-fast),
+    transform var(--transition-fast);
 }
 
-.edit-btn:hover   { color: var(--color-primary);     transform: scale(1.15); }
-.delete-btn:hover { color: var(--color-danger-text); transform: scale(1.15); }
+.edit-btn:hover {
+  color: var(--color-primary);
+  transform: scale(1.15);
+}
+.delete-btn:hover {
+  color: var(--color-danger-text);
+  transform: scale(1.15);
+}
 
-td:has(.edit-btn) { white-space: nowrap; }
+td:has(.edit-btn) {
+  white-space: nowrap;
+}
 
 /* Table! */
 table {
@@ -402,7 +418,9 @@ tbody td {
   transition: background var(--transition-fast);
 }
 
-tbody tr:hover td { background: var(--color-table-row-hover); }
+tbody tr:hover td {
+  background: var(--color-table-row-hover);
+}
 
 tbody td:first-child {
   font-size: var(--text-base);
@@ -421,14 +439,15 @@ tbody td:first-child {
 /* Formmmmmmm */
 .form-control,
 .form-select {
-  background: var(--color-input-bg) !important;
+  /* background: var(--color-input-bg) !important; */
   border-color: var(--color-input-border) !important;
   color: var(--color-text-primary) !important;
   font-family: var(--font-sans);
   font-size: var(--text-sm);
   border-radius: var(--radius-md);
-  transition: border-color var(--transition-fast),
-              box-shadow var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .form-control::placeholder {
@@ -449,7 +468,7 @@ tbody td:first-child {
 
 .form-text {
   font-size: var(--text-xs);
-  color:     var(--color-text-muted);
+  color: var(--color-text-muted);
 }
 
 /* Dialog / Modal */
@@ -463,11 +482,14 @@ dialog {
   min-width: 420px;
   max-width: 500px;
   width: 100%;
-  transition: background var(--transition-slow),
-              border-color var(--transition-slow);
+  transition:
+    background var(--transition-slow),
+    border-color var(--transition-slow);
 }
 
-dialog::backdrop { background: var(--color-overlay); }
+dialog::backdrop {
+  background: var(--color-overlay);
+}
 
 .dialog-header h5 {
   font-size: var(--text-lg);
@@ -616,7 +638,9 @@ dialog::backdrop { background: var(--color-overlay); }
   color: var(--color-text-primary);
 }
 
-.bd-mode-toggle { z-index: var(--z-toast); }
+.bd-mode-toggle {
+  z-index: var(--z-toast);
+}
 
 .bi {
   display: inline-block;
@@ -632,7 +656,7 @@ dialog::backdrop { background: var(--color-overlay); }
     font-size: 3.5rem;
   }
 }
- 
+
 /* Mobile — below 768px */
 @media (max-width: 768px) {
   dialog {
@@ -640,13 +664,15 @@ dialog::backdrop { background: var(--color-overlay); }
     width: calc(100% - 2rem);
     margin: 1rem auto;
   }
- 
+
   .header-section .d-flex {
     flex-direction: column;
     align-items: flex-start !important;
   }
- 
-  .type-toggle { gap: var(--space-xs); }
+
+  .type-toggle {
+    gap: var(--space-xs);
+  }
 
   .sidebar {
     min-height: 1px;
@@ -848,3 +874,6 @@ td:has(.edit-btn) {
 .navbar .form-control {
   padding: 0.75rem 1rem;
 } */
+.hidden {
+  display: none;
+}
