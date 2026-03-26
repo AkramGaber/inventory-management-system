@@ -4,7 +4,7 @@
 :root, 
 [data-bs-theme="light"] {
   /* Brand / primary */
-  --color-primary:  #f97316;
+  --color-primary: #f97316;
   --color-primary-hover: #ea6c0a;
   --color-primary-light: #fff4ed;
   --color-primary-muted: #fed7aa;
@@ -220,7 +220,9 @@
  
 /* Reseting margin, padding and box-sizing -> border box */
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -677,15 +679,15 @@ tbody td:first-child {
 
 .table > :not(caption) > * > *:last-child {
   border-right: none;
-} 
+}
 
 .edit-btn,
 .delete-btn {
-    padding: 0 !important;
+  padding: 0 !important;
 }
 
 td:has(.edit-btn) {
-    white-space: nowrap;
+  white-space: nowrap;
 }
 
 #type-decrease, 
@@ -722,8 +724,8 @@ td:has(.edit-btn) {
   outline: none;
 }
 
-.add-supplier-section, 
-.add-category-section{
+.add-supplier-section,
+.add-category-section {
   display: none;
 }
 
@@ -755,7 +757,6 @@ td:has(.edit-btn) {
   height: 100vh;
 }
 .bi {
-  vertical-align: -0.125em;
   fill: currentColor;
 }
 .nav-scroller {
