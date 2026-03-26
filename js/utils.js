@@ -1,19 +1,20 @@
 import DB from "./db.js";
 //& Actions object that contains all actions
 const ACTIONS = {
-    PRODUCT_ADDED: "PRODUCT_ADDED",
-    PRODUCT_UPDATED: "PRODUCT_UPDATED",
-    PRODUCT_DELETED: "PRODUCT_DELETED",
-    SUPPLIER_ADDED: "SUPPLIER_ADDED",
-    SUPPLIER_UPDATED: "SUPPLIER_UPDATED",
-    SUPPLIER_DELETED: "SUPPLIER_DELETED",
-    CATEGORY_ADDED: "CATEGORY_ADDED",
-    CATEGORY_DELETED: "CATEGORY_DELETED",
-    CATEGORY_UPDATED: "CATEGORY_UPDATED",
-    ORDER_CREATED: "ORDER_CREATED",
-    ORDER_RECEIVED: "ORDER_RECEIVED",
-    STOCK_ADJUSTED: "STOCK_ADJUSTED"
-}
+  PRODUCT_ADDED: "PRODUCT_ADDED",
+  PRODUCT_UPDATED: "PRODUCT_UPDATED",
+  PRODUCT_DELETED: "PRODUCT_DELETED",
+  SUPPLIER_ADDED: "SUPPLIER_ADDED",
+  SUPPLIER_UPDATED: "SUPPLIER_UPDATED",
+  SUPPLIER_DELETED: "SUPPLIER_DELETED",
+  CATEGORY_ADDED: "CATEGORY_ADDED",
+  CATEGORY_DELETED: "CATEGORY_DELETED",
+  CATEGORY_UPDATED: "CATEGORY_UPDATED",
+  ORDER_CREATED: "ORDER_CREATED",
+  ORDER_RECEIVED: "ORDER_RECEIVED",
+  ORDER_CANCELLED: "ORDER_CANCELLED",
+  STOCK_ADJUSTED: "STOCK_ADJUSTED",
+};
 
 //* generating unique id
 const generateUniqueId = (prefix) => {
@@ -114,15 +115,13 @@ const logAction = (action, message) => {
   DB.addLog(newLog);
 };
 
-
 export default {
-    ACTIONS, 
-    generateUniqueId, 
-    generateNextId, 
-    formatDate, 
-    formatCurrency, 
-    showToast, 
-    confirmDelete, 
-    logAction,
-    egpFormatter
+  ACTIONS,
+  generateUniqueId,
+  generateNextId,
+  formatDate,
+  formatCurrency,
+  showToast,
+  confirmDelete,
+  logAction,
 };

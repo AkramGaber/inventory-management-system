@@ -19,8 +19,6 @@
     <title>Purchase Orders</title>
   </head>
   <body>
-    <!-- ! Use db.js and utils.js -->
-    <!-- ! NEED TO FIND A SOLUTION FOR ADDING IT INTO THE MAIN CONTAINER NEXT TO NAV -->
     <!-- ? Main -->
     <!-- * Every main wrapper in a html file should have the injected id -->
     <div id="injected" class="container-fluid p-4">
@@ -31,7 +29,7 @@
           <button
             id="createBtn"
             type="button"
-            class="btn btn-primary"
+            class="btn primary-btn"
             data-bs-toggle="modal"
             data-bs-target="#createOrderModal"
           >
@@ -42,8 +40,8 @@
         <div class="card">
           <div class="card-body">
             <div class="table-responsive">
-              <table class="table table-striped table-bordered table-hover">
-                <thead class="table-dark">
+              <table class="table table-striped table-hover">
+                <thead class="table-light">
                   <tr>
                     <th>Order ID</th>
                     <th>Supplier</th>
@@ -54,7 +52,7 @@
                     <th>Actions</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody id="tableBody">
                   <tr>
                     <td colspan="7" class="text-center text-muted">
                       No purchase orders found
@@ -82,7 +80,7 @@
             ></button>
           </div>
           <!--*====================Start of the form=======================*-->
-          <form class="">
+          <form id="poForm" class="">
             <div class="modal-body">
               <div class="mb-3">
                 <label class="form-label">Supplier *</label
@@ -100,6 +98,7 @@
                       type="date"
                       class="form-control"
                       value=""
+                      required
                       id="minDateField"
                     />
                   </div>
@@ -113,6 +112,7 @@
                       type="date"
                       class="form-control"
                       value=""
+                      required
                       id="maxDateField"
                     />
                   </div>
@@ -124,15 +124,14 @@
                 <div class="col-md-5">
                   <div class="mb-3">
                     <label class="form-label">Product</label
-                    ><select id="productSelect" class="form-select">
-                      <!-- todo: Rendered based on products in db.js -->
-                    </select>
+                    ><select id="productSelect" class="form-select"></select>
                   </div>
                 </div>
                 <div class="col-md-3">
                   <div class="mb-3">
                     <label class="form-label">Quantity</label
                     ><input
+                      id="productQuantity"
                       min="1"
                       type="number"
                       class="form-control"
@@ -144,23 +143,21 @@
                   <div class="mb-3">
                     <label class="form-label">Unit Price</label>
                     <!-- * Minimum should be unit price? or not?? -->
-                    <input
-                      step="0.01"
-                      min="0"
-                      type="number"
-                      class="form-control"
-                      value=""
-                    />
+                    <span id="unitPrice" class="form-control">$0</span>
                   </div>
                 </div>
                 <div class="col-md-1 d-flex align-items-end">
-                  <button type="button" class="mb-3 btn btn-success">
+                  <button
+                    id="addProdBtn"
+                    type="button"
+                    class="mb-3 btn btn-success"
+                  >
                     <i class="bi bi-plus"></i>
                   </button>
                 </div>
               </div>
-              <!-- todo:Should be rendered when add button is clicked -->
-              <div class="table-responsive">
+
+              <div id="tableWrapper" class="hidden table-responsive">
                 <table class="table table-sm table-striped table-bordered">
                   <thead>
                     <tr>
@@ -171,40 +168,28 @@
                       <th>Action</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    <tr>
-                      <td>Office Desk</td>
-                      <td>1</td>
-                      <td>$299.99</td>
-                      <td>$299.99</td>
-                      <td>
-                        <button type="button" class="btn btn-danger btn-sm">
-                          <i class="bi bi-trash"></i>
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
+                  <tbody id="tableBody">
+                    <!-- Added product details here -->
+                    <tr id="totalAmountRow">
                       <td colspan="3" class="text-end">
                         <strong>Total Amount:</strong>
                       </td>
-                      <td colspan="2"><strong>$299.99</strong></td>
+                      <td id="totalPrices" colspan="2"><strong></strong></td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <!-- todo:--------------------------------------------- -->
             </div>
 
             <div class="modal-footer">
               <button
                 type="button"
-                class="btn btn-secondary"
+                class="btn btn-light"
                 data-bs-dismiss="modal"
               >
                 Cancel
               </button>
-              <!-- todo: When clicking create a log using the utils.js file (logAction) should be registered  -->
-              <button type="submit" class="btn btn-primary">
+              <button id="addOrderBtn" type="submit" class="btn primary-btn">
                 Create Order
               </button>
             </div>
