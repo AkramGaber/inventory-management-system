@@ -91,7 +91,7 @@ function fetchUnitPrice(event) {
 //? Create chosen products table in the modal:
 function renderChosenProducts() {
   const tableWrapper = document.querySelector("#tableWrapper");
-  const tableBody = document.querySelector("#tableBody");
+  const tableBody = document.querySelector("#modalTableBody");
   const unitPriceElm = document.querySelector("#unitPrice");
   const productQuantityElm = document.querySelector("#productQuantity");
 
