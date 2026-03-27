@@ -69,7 +69,7 @@ const renderLowStockReport = (products, container) => {
   }
   container
     .closest(".table")
-    .querySelector(".table-dark")
+    .querySelector("thead")
     .insertAdjacentHTML(
       "afterbegin",
       `<tr class="alert-low ms-5">
