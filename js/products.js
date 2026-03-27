@@ -172,31 +172,40 @@ let renderProducts = (products) => {
   let pageProducts = products.slice(start, end);
   let div = document.querySelector(".datarows");
   div.innerHTML = "";
-
+  if (pageProducts.length === 0) {
+    tbody.innerHTML = `<tr>
+      <td colspan="6" class="text-center text-muted">No products found</td>
+    </tr>`;
+    renderPagination(products);
+    return;
+  }
   pageProducts.forEach((prod) => {
     if (!getCategory(prod.categoryId) || !getSupplier(prod.supplierId)) {
       return;
     }
     const status = getProductStatus(prod);
-    let html = `<div class="data row align-items-center text-center">
-              <p class="col-2" id="data-sku">${prod.sku}</p>
-              <p class="col-2">
-                <i
-                  class="fa-regular fa-image"
-                  style="color: rgb(228, 181, 24)"
-                ></i>
-                ${prod.name}
-              </p>
-              <p class="col-2">${getCategory(prod.categoryId).name}</p>
-              <p class="col-2">${prod.quantity} units</p>
-              <div class="col-2">
-                <p class="${getStatusClass(status)} btn rounded-pill">${status}</p>
-              </div>
-              <div class="col-2">
-              <button title="Edit" id="edit"><i class="fa-regular fa-pen-to-square" style="color:#94A3B8"></i></butoon>
-              <button title="Delete" id="delete"><i class="fa-regular fa-trash-can" style="color:#94A3B8"></i></butoon>
-              </div>
-            </div>`;
+    let html = `<tr>
+      <td><code>${prod.sku}</code></td>
+      <td>
+        
+        ${prod.name}
+      </td>
+      <td>${getCategory(prod.categoryId).name}</td>
+      <td>${prod.quantity} units</td>
+      <td>
+        <span class="${getStatusClass(status)} btn btn-sm rounded-pill">
+          ${status}
+        </span>
+      </td>
+      <td>
+        <button class="edit-btn" data-id="${prod.id}" title="Edit">
+          <i class="bi bi-pencil-square fs-5"></i>
+        </button>
+        <button class="delete-btn" data-id="${prod.id}" title="Delete">
+          <i class="bi bi-trash fs-5"></i>
+        </button>
+      </td>
+    </tr>`;
     div.insertAdjacentHTML("beforeend", html);
   });
 
@@ -276,33 +285,34 @@ document.getElementById("next-btn").addEventListener("click", () => {
   }
 });
 document.querySelector("body").addEventListener("click", (e) => {
-  if (!e.target.closest(".row")) return;
-  console.log(e.target.id);
-  console.log(e.target.closest(".row").querySelector("#data-sku"));
+  if (e.target.closest(".edit-btn")) {
+    const id = e.target.closest(".edit-btn").dataset.id;
+    const product = products.find((p) => p.id === id);
+    if (!product) return;
 
-  if (e.target.id === "edit") {
-    let sku = e.target.closest(".row").querySelector("#data-sku");
-    let product = products.find((prod) => prod.sku === sku.textContent);
-    console.log(product);
     document.getElementById("editDialog").dataset.editId = product.id;
-
-    document.getElementById("editDialog").showModal();
     document.getElementById("dialog-edit-name").value = product.name;
     document.getElementById("dialog-edit-sku").value = product.sku;
     document.getElementById("dialog-edit-price").value = product.price;
-
-    editCat.value = getCategory(product.categoryId).name;
-    editSupp.value = getSupplier(product.supplierId).name;
+    editCat.value = getCategory(product.categoryId)?.name;
+    editSupp.value = getSupplier(product.supplierId)?.name;
     document.getElementById("dialog-quantity-edit").value = product.quantity;
     document.getElementById("dialog-reorder-edit").value = product.reorderLevel;
+    editDialog.showModal();
+    return;
   }
-  if (e.target.id === "delete") {
-    let sku = e.target.closest(".row").querySelector("#data-sku");
-    let id = products.find((prod) => prod.sku === sku.textContent).id;
-    if (confirmDelete(id)) {
+
+  if (e.target.closest(".delete-btn")) {
+    const id = e.target.closest(".delete-btn").dataset.id;
+    const product = products.find((p) => p.id === id);
+    if (!product) return;
+    if (confirmDelete(product.name)) {
       DB.deleteProduct(id);
       populate();
-      logAction(ACTIONS.PRODUCT_DELETED, `product ${id} has been deleted`);
+      logAction(
+        ACTIONS.PRODUCT_DELETED,
+        `product "${product.name}" has been deleted`,
+      );
     }
   }
 });
