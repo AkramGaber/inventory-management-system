@@ -196,10 +196,10 @@ let renderProducts = (products) => {
       </td>
       <td>
         <button class="edit-btn" data-id="${prod.id}" title="Edit">
-          <i class="bi bi-pencil-square fs-5"></i>
+          <i class="fa-regular fa-pen-to-square"></i>
         </button>
         <button class="delete-btn" data-id="${prod.id}" title="Delete">
-          <i class="bi bi-trash fs-5"></i>
+          <i class="fa-regular fa-trash-can"></i>
         </button>
       </td>
     </tr>`;

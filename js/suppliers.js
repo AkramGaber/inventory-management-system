@@ -33,10 +33,10 @@ function renderSuppliers(suppliers) {
                 <td>${supplier.address}</td>
                 <td>
                       <button class="btn btn-sm edit-btn" data-id="${supplier.id}" title="Edit">
-                            <i class="fa-regular fa-pen-to-square" style="color:#94A3B8"></i>
+                            <i class="fa-regular fa-pen-to-square"></i>
                       </button>
                       <button class="btn btn-sm delete-btn" data-id="${supplier.id}" title="Delete">
-                            <i class="fa-regular fa-trash-can" style="color:#94A3B8"></i>
+                            <i class="fa-regular fa-trash-can"></i>
                       </button>
                 </td>
             </tr>
