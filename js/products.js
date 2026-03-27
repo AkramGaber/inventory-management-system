@@ -98,8 +98,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 document.querySelector(".add-prod-dialog").addEventListener("click", (e) => {
   e.preventDefault();
-  console.log(products);
-  console.log("products after addition");
 
   let name = document.getElementById("dialog-prod-name");
   let sku = document.getElementById("dialog-sku");
@@ -163,7 +161,6 @@ document.querySelector(".add-prod-dialog").addEventListener("click", (e) => {
   supplier.value = "Select Supplier";
   quantity.value = 0;
   reorder.value = 10;
-  console.log(products);
 });
 
 let renderProducts = (products) => {
@@ -235,7 +232,6 @@ filtCat.addEventListener("change", (e) => {
     renderProducts(products);
     return;
   }
-  // console.log(e.target.value);
 
   filteredProducts = products.filter((prod) => {
     return getCategory(prod.categoryId).name === e.target.value;
