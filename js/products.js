@@ -122,15 +122,6 @@ document.querySelector(".add-prod-dialog").addEventListener("click", (e) => {
   let reorder = document.getElementById("dialog-reorder");
 
   if (
-    Number(reorder.value) < 0 ||
-    Number(quantity.value) < 0 ||
-    Number(price.value) <= 0
-  ) {
-    showToast("please enter valid numeric value", "error");
-    // alert("please enter valid numeric value");
-    return;
-  }
-  if (
     !name.value ||
     !sku.value ||
     !price.value ||
@@ -139,6 +130,16 @@ document.querySelector(".add-prod-dialog").addEventListener("click", (e) => {
   ) {
     showToast("Please fill all fields", "error");
     // alert("Please fill all fields");
+    return;
+  }
+
+  if (
+    Number(reorder.value) < 0 ||
+    Number(quantity.value) < 0 ||
+    Number(price.value) <= 0
+  ) {
+    showToast("please enter valid numeric value", "error");
+    // alert("please enter valid numeric value");
     return;
   }
   let catId = getCategoryId(category.value);
