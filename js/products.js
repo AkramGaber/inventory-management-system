@@ -1,6 +1,13 @@
 import DB from "./db.js";
 import utils from "./utils.js";
-const { generateNextId, logAction, confirmDelete, ACTIONS } = utils;
+const {
+  formatCurrency,
+  showToast,
+  generateNextId,
+  logAction,
+  confirmDelete,
+  ACTIONS,
+} = utils;
 import { injectPageContent } from "./navbar.js";
 
 ///////
@@ -63,8 +70,8 @@ const populate = () => {
   });
   document.getElementById("low-stock").textContent = lowStock;
   document.getElementById("out-stock").textContent = outStock;
-  document.getElementById("total-value").textContent =
-    "$" + totVal.toLocaleString();
+  document.getElementById("total-value").textContent = formatCurrency(totVal);
+  // totVal.toLocaleString();
   //////////////////////
   let selectCat = document.getElementById("dialog-select-cat");
   let selectSupp = document.getElementById("dialog-select-supp");
@@ -102,7 +109,8 @@ document.querySelector(".add-prod-dialog").addEventListener("click", (e) => {
   let name = document.getElementById("dialog-prod-name");
   let sku = document.getElementById("dialog-sku");
   if (products.find((p) => p.sku === sku.value)) {
-    alert("sku already exits please choose a unique sku");
+    showToast("sku already exits please choose a unique sku", "error");
+    // alert("sku already exits please choose a unique sku");
     return;
   }
   let price = document.getElementById("dialog-price");
@@ -118,7 +126,8 @@ document.querySelector(".add-prod-dialog").addEventListener("click", (e) => {
     Number(quantity.value) < 0 ||
     Number(price.value) <= 0
   ) {
-    alert("please enter valid numeric value");
+    showToast("please enter valid numeric value", "error");
+    // alert("please enter valid numeric value");
     return;
   }
   if (
@@ -128,7 +137,8 @@ document.querySelector(".add-prod-dialog").addEventListener("click", (e) => {
     category.value === "Select Category" ||
     supplier.value === "Select Supplier"
   ) {
-    alert("Please fill all fields");
+    showToast("Please fill all fields", "error");
+    // alert("Please fill all fields");
     return;
   }
   let catId = getCategoryId(category.value);
@@ -323,13 +333,11 @@ document.querySelector(".edit-dialog").addEventListener("click", (e) => {
   let isSku = products.find((el) => el.sku === sku && el.id !== id);
 
   if (isSku) {
-    alert("sku must be unique");
+    showToast("sku must be unique", "error");
+    // alert("sku must be unique");
     return;
   }
-  if (Number(reorder) < 0 || Number(quantity) < 0 || Number(price) <= 0) {
-    alert("please enter valid numeric value");
-    return;
-  }
+
   if (
     !name ||
     !sku ||
@@ -337,7 +345,13 @@ document.querySelector(".edit-dialog").addEventListener("click", (e) => {
     editCat.value === "Select Category" ||
     editSupp.value === "Select Supplier"
   ) {
-    alert("Please fill all fields");
+    showToast("Please fill all fields", "error");
+    // alert("");
+    return;
+  }
+  if (Number(reorder) < 0 || Number(quantity) < 0 || Number(price) <= 0) {
+    showToast("please enter valid numeric value", "error");
+    // alert("please enter valid numeric value");
     return;
   }
 

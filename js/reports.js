@@ -1,7 +1,7 @@
 import DB from "./db.js";
 import utils from "./utils.js";
 import { injectPageContent } from "./navbar.js";
-// const { generateNextId, logAction, confirmDelete, ACTIONS } = utils;
+const { formatCurrency } = utils;
 const getProductStatus = (product) => {
   if (product.quantity === 0) return "Out of Stock";
   if (product.quantity <= product.reorderLevel) return "Low Stock";
@@ -98,12 +98,12 @@ const renderInventoryValue = (prods, container) => {
   let units = prods.reduce((acc, curr) => {
     return (acc += curr.quantity);
   }, 0);
-  document.getElementById("total-value").textContent =
-    "EGP " + totalVal.toLocaleString();
+  document.getElementById("total-value").textContent = formatCurrency(totalVal);
   document.getElementById("prods").textContent = prods.length;
   document.getElementById("units").textContent = units;
-  document.getElementById("avg-val").textContent =
-    "EGP " + (totalVal / prods.length).toFixed(3);
+  document.getElementById("avg-val").textContent = formatCurrency(
+    totalVal / prods.length,
+  );
 
   let start = (currPage - 1) * itemsPerPage;
   let end = start + itemsPerPage;
@@ -117,8 +117,8 @@ const renderInventoryValue = (prods, container) => {
       <td>${prod.name}</td>
       <td>${getCategory(prod.categoryId).name}</td>
       <td>${prod.quantity}</td>
-      <td>EGP ${prod.price.toFixed(2)}</td>
-      <td class="text-success fw-bold">EGP ${prodVal.toFixed(2)}</td>
+      <td> ${formatCurrency(prod.price)}</td>
+      <td class="text-success fw-bold"> ${formatCurrency(prodVal)}</td>
       <td>${pct}%</td>
     </tr>`;
     container.insertAdjacentHTML("beforeend", html);
@@ -158,7 +158,7 @@ document.getElementById("next-btn").addEventListener("click", () => {
 const summary = () => {
   document.querySelector(".Overview-tot-prod").textContent = products.length;
   document.querySelector(".Overview-tot-inv-val").textContent =
-    "EGP " + totalVal.toLocaleString();
+    formatCurrency(totalVal);
   document.querySelector(".Overview-cat").textContent = categories.length;
   document.querySelector(".Overview-supp").textContent = supp.length;
   document.querySelector(".Overview-lowStock").textContent = lowStock.length;
