@@ -31,7 +31,8 @@ const submitAdjustment = document.querySelector("#submit-adjustment");
 const cancelBtn = document.querySelector("#cancel-btn");
 
 const products = DB.getProducts();
-
+const existingAdjustments = DB.getAdjustments();
+if(!existingAdjustments) DB.seed();
 let selectedType = "increase";
 
 

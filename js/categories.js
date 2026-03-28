@@ -8,6 +8,8 @@ const {
     logAction } = utils;
 import { injectPageContent } from "./navbar.js";
 
+const existingCategories = DB.getCategories();
+if (!existingCategories) DB.seed();
 
 //^ Dom Selectors:
 const AddCategoryBtn = document.querySelector(".add-category-btn");
