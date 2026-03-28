@@ -155,7 +155,7 @@ const DB = {
     //~ only seed if ALL collections are empty, never otherwise
     // if(this.getCategories().length > 0 ||
     //    this.getAdjustments().length > 0 ||
-    //    this.getProducts().length > 0 || 
+    //    this.getProducts().length > 0 ||
     //    this.getSuppliers().length > 0 ||
     //    this.getOrders().length > 0 ||
     //    this.getLog().length > 0) {
@@ -190,49 +190,49 @@ const DB = {
       },
     ]);
 
-        //^ Suppliers
-        this.saveSuppliers([
-            {
-                id: 'sup_001',
-                name: 'TechWorld Ltd',
-                contact: 'Ahmed Hassan',
-                phone: '01000000001',
-                email: 'ahmed@techworld.com',
-                address: '12 Nile St, Cairo',
-                createdAt: '2026-03-12T09:05:00.000Z',
-                deleted: false
-            },
-            {
-                id: 'sup_002',
-                name: 'OfficeHub Egypt',
-                contact: 'Sara Mahmoud',
-                phone: '01100000002',
-                email: 'sara@officehub.eg',
-                address: '45 Tahrir Ave, Giza',
-                createdAt: '2026-03-12T09:06:00.000Z',
-                deleted: false
-            },
-            {
-                id: 'sup_003',
-                name: 'NetGear Arabia',
-                contact: 'Omar Khalil',
-                phone: '01220000003',
-                email: 'omar@netgear-arabia.com',
-                address: '7 Smart Village, 6th of October',
-                createdAt: '2026-03-12T09:07:00.000Z',
-                deleted: false
-            },
-            {
-                id: 'sup_004',
-                name: 'FurniCo',
-                contact: 'Layla Nour',
-                phone: '01000000004',
-                email: 'layla@furnico.com',
-                address: '88 Industrial Zone, Alexandria',
-                createdAt: '2026-03-12T09:08:00.000Z',
-                deleted: false
-            },
-        ]);
+    //^ Suppliers
+    this.saveSuppliers([
+      {
+        id: "sup_001",
+        name: "TechWorld Ltd",
+        contact: "Ahmed Hassan",
+        phone: "01000000001",
+        email: "ahmed@techworld.com",
+        address: "12 Nile St, Cairo",
+        createdAt: "2026-03-12T09:05:00.000Z",
+        deleted: false,
+      },
+      {
+        id: "sup_002",
+        name: "OfficeHub Egypt",
+        contact: "Sara Mahmoud",
+        phone: "01100000002",
+        email: "sara@officehub.eg",
+        address: "45 Tahrir Ave, Giza",
+        createdAt: "2026-03-12T09:06:00.000Z",
+        deleted: false,
+      },
+      {
+        id: "sup_003",
+        name: "NetGear Arabia",
+        contact: "Omar Khalil",
+        phone: "01220000003",
+        email: "omar@netgear-arabia.com",
+        address: "7 Smart Village, 6th of October",
+        createdAt: "2026-03-12T09:07:00.000Z",
+        deleted: false,
+      },
+      {
+        id: "sup_004",
+        name: "FurniCo",
+        contact: "Layla Nour",
+        phone: "01000000004",
+        email: "layla@furnico.com",
+        address: "88 Industrial Zone, Alexandria",
+        createdAt: "2026-03-12T09:08:00.000Z",
+        deleted: false,
+      },
+    ]);
 
     //& Products
     this.saveProducts([
@@ -383,6 +383,7 @@ const DB = {
         ],
         totalValue: 5600.0,
         createdAt: "2026-03-12T10:00:00.000Z",
+        expectedDate: "2026-04-05",
         receivedAt: "2026-03-13T11:00:00.000Z",
       },
       {
@@ -396,6 +397,7 @@ const DB = {
         ],
         totalValue: 4840.0,
         createdAt: "2026-03-12T10:30:00.000Z",
+        expectedDate: "2026-04-05",
         receivedAt: "2026-03-13T14:00:00.000Z",
       },
       {
@@ -409,6 +411,7 @@ const DB = {
         ],
         totalValue: 3650.0,
         createdAt: "2026-03-14T09:00:00.000Z",
+        expectedDate: "2026-04-05",
         receivedAt: null,
       },
       {
@@ -419,6 +422,7 @@ const DB = {
         items: [{ productId: "prod_011", quantity: 3, unitPrice: 2800.0 }],
         totalValue: 8400.0,
         createdAt: "2026-03-14T10:00:00.000Z",
+        expectedDate: "2026-04-05",
         receivedAt: null,
       },
     ]);
