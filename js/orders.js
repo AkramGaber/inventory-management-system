@@ -253,7 +253,7 @@ function renderMainOrdersTable() {
         <td>${order.poNumber}</td>
         <td>${supplier ? supplier.name : "Unknown"}</td>
         <td>${utils.formatDate(order.createdAt)}</td>
-        <td>${utils.formatDate(order.expectedDate)}</td>
+        <td>${order.expectedDate ? utils.formatDate(order.expectedDate) : "Not Set"}</td>
         <td>${utils.formatCurrency(order.totalValue)}</td>
        <td><span class="badge ${badgeClass}">${order.status}</span></td>
         <td class="action-cell">
@@ -292,6 +292,32 @@ function caller() {
 // * Handling changes in the status in terms of DB and log updating:
 function handleStatusChange(orderId, newStatus) {
   const actionMessage = newStatus === "Received" ? "received" : "cancelled";
+
+  // Updating products if a product is received:
+  if (newStatus === "Received") {
+    const orders = DB.getOrders();
+    const order = orders.find((o) => o.id === orderId);
+
+    if (order && order.items) {
+      order.items.forEach((item) => {
+        const products = DB.getProducts();
+        const product = products.find((p) => p.id === item.productId);
+
+        if (product) {
+          const currentQty = parseInt(product.quantity) || 0;
+          const addedQty = parseInt(item.quantity) || 0;
+          const newQty = currentQty + addedQty;
+
+          DB.updateProduct(product.id, { quantity: newQty });
+
+          utils.logAction(
+            utils.ACTIONS.STOCK_ADJUSTED,
+            `Stock increased: ${product.name} (+${addedQty}) via ${order.poNumber}`,
+          );
+        }
+      });
+    }
+  }
   // Updating the order
   DB.updateOrder(orderId, {
     status: newStatus,

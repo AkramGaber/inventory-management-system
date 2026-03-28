@@ -35,15 +35,25 @@ const generateNextId = (dataArray, prefix) => {
 };
 
 //~ Fomating date to be readable:
-const formatDate = (isoDate) => {
-  const date = new Date(isoDate);
-  const dateOptions = {
+const formatDate = (dateString) => {
+  if (!dateString) return "N/A";
+  const date = new Date(dateString);
+
+  if (isNaN(date.getTime())) {
+    const altDate = new Date(dateString.replace(/-/g, "/"));
+    if (isNaN(altDate.getTime())) return "Invalid Date";
+    return altDate.toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+  }
+
+  return date.toLocaleDateString("en-GB", {
     day: "2-digit",
     month: "short",
     year: "numeric",
-  };
-
-  return date.toLocaleDateString("en-GB", dateOptions).replace(/,/g, "");
+  });
 };
 
 //* Formating currency to be displayed in EGP:
