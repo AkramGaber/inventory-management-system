@@ -2,7 +2,11 @@ import { injectPageContent } from "./navbar.js";
 import db from "./db.js";
 import utils from "./utils.js";
 
-db.seed();
+const existingSuppliers = db.getSuppliers();
+if (existingSuppliers.length === 0) {
+  db.seed();
+}
+
 let productsNumber = document.querySelector(".products-number");
 let lowStockNumber = document.querySelector(".low-stock-number");
 let outOfStockNumber = document.querySelector(".out-of-stock-number");
