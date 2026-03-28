@@ -303,7 +303,7 @@ document.querySelector("body").addEventListener("click", (e) => {
     document.getElementById("dialog-edit-price").value = product.price;
     editCat.value = getCategory(product.categoryId)?.name;
     editSupp.value = getSupplier(product.supplierId)?.name;
-    document.getElementById("dialog-quantity-edit").value = product.quantity;
+    document.getElementById("edit-current-qty").textContent = product.quantity;
     document.getElementById("dialog-reorder-edit").value = product.reorderLevel;
     editDialog.showModal();
     return;
@@ -329,7 +329,7 @@ document.querySelector(".edit-dialog").addEventListener("click", (e) => {
   let name = document.getElementById("dialog-edit-name").value;
   let sku = document.getElementById("dialog-edit-sku").value;
   let price = document.getElementById("dialog-edit-price").value;
-  let quantity = document.getElementById("dialog-quantity-edit").value;
+
   let reorder = document.getElementById("dialog-reorder-edit").value;
   let isSku = products.find((el) => el.sku === sku && el.id !== id);
 
@@ -350,7 +350,7 @@ document.querySelector(".edit-dialog").addEventListener("click", (e) => {
     // alert("");
     return;
   }
-  if (Number(reorder) < 0 || Number(quantity) < 0 || Number(price) <= 0) {
+  if (Number(reorder) < 0 || Number(price) <= 0) {
     showToast("please enter valid numeric value", "error");
     // alert("please enter valid numeric value");
     return;
