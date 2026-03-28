@@ -7,6 +7,7 @@ const productSelect = document.querySelector("#productSelect");
 const addProdBtn = document.querySelector("#addProdBtn");
 const createOrderBtn = document.querySelector("#createBtn");
 const poForm = document.querySelector("#poForm");
+const productQuantityElm = document.querySelector("#productQuantity");
 
 // TESTING:
 // ! Condition to make sure that data isn't being overridden by the seeding each page refresh, but rather check if there is data already or not:
@@ -77,9 +78,6 @@ function setMinDate() {
   maxDateInput.setAttribute("min", formattedDate);
 }
 
-//? Product's price fetching:
-productSelect.addEventListener("change", fetchUnitPrice);
-
 function fetchUnitPrice(event) {
   const unitPriceElm = document.querySelector("#unitPrice");
   const products = DB.getProducts();
@@ -92,12 +90,14 @@ function fetchUnitPrice(event) {
   }
 }
 
+//? Product's price fetching:
+productSelect.addEventListener("change", fetchUnitPrice);
+
 //? Create chosen products table in the modal:
 function renderChosenProducts() {
   const tableWrapper = document.querySelector("#tableWrapper");
   const tableBody = document.querySelector("#modalTableBody");
   const unitPriceElm = document.querySelector("#unitPrice");
-  const productQuantityElm = document.querySelector("#productQuantity");
 
   // ! Gets the selected product index to then get the value of the shown 'text':
   const selectedProdIndex = productSelect.selectedIndex;
@@ -108,6 +108,10 @@ function renderChosenProducts() {
   const rawPrice =
     parseFloat(unitPriceElm.textContent.replace(/[^0-9.]/g, "")) || 0;
   const qty = parseInt(productQuantityElm.value) || 1;
+  if (!qty || qty < 1) {
+    utils.showToast("Quantity must be at least 1", "error");
+    return;
+  }
   const rowTotal = rawPrice * qty;
 
   //* Check if there are no suppliers chosen:
@@ -170,6 +174,9 @@ function renderChosenProducts() {
   }
 }
 addProdBtn.addEventListener("click", renderChosenProducts);
+productQuantityElm.addEventListener("input", () => {
+  if (productQuantityElm.value < 1) productQuantityElm.value = 1;
+});
 
 // ? Creating PO:
 poForm.addEventListener("submit", (e) => {
@@ -282,6 +289,7 @@ function renderMainOrdersTable() {
     mainTbody.appendChild(row);
   });
 }
+
 // * To avoid multiple eventlisteners for one button:
 function caller() {
   renderSupplierOptions();
@@ -338,6 +346,7 @@ supplierSelect.addEventListener("change", onSupplierChange);
 if (createOrderBtn) {
   createOrderBtn.addEventListener("click", caller);
 }
+
 //-------------------------------------------------------------------
 // Initializing the page:
 function init() {
