@@ -89,8 +89,10 @@ const populate = () => {
   });
 
   suppliers.forEach((supp) => {
-    selectSupp.appendChild(createOption(supp.name));
-    editSupp.appendChild(createOption(supp.name));
+    if (supp.deleted === false) {
+      selectSupp.appendChild(createOption(supp.name));
+      editSupp.appendChild(createOption(supp.name));
+    }
   });
   ///////////////////////////
   renderProducts(products);
@@ -360,7 +362,7 @@ document.querySelector(".edit-dialog").addEventListener("click", (e) => {
     name,
     sku,
     price: Number(price),
-    quantity: Number(quantity),
+
     reorderLevel: Number(reorder),
     categoryId: getCategoryId(editCat.value),
     supplierId: getSupplierId(editSupp.value),

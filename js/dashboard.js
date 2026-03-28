@@ -12,43 +12,44 @@ let lowStockNumber = document.querySelector(".low-stock-number");
 let outOfStockNumber = document.querySelector(".out-of-stock-number");
 let inventoryValueNumber = document.querySelector(".inventory-value-number");
 
-let stockAdjustmentsNumber = document.querySelector(".stock-adjustments-number");
+let stockAdjustmentsNumber = document.querySelector(
+  ".stock-adjustments-number",
+);
 let purchaseOrdersNumber = document.querySelector(".purchase-orders-number");
-let suppliersNumber= document.querySelector(".suppliers-number");
-let categoriesNumber = document.querySelector(".categories-number"); 
+let suppliersNumber = document.querySelector(".suppliers-number");
+let categoriesNumber = document.querySelector(".categories-number");
 
+function getLowStockNumber() {
+  let products = db.getProducts();
+  let count = 0;
 
-function getLowStockNumber(){
-    let products = db.getProducts();
-    let count = 0;
+  products.forEach((product) => {
+    if (product.quantity <= product.reorderLevel) count++;
+  });
 
-    products.forEach(product => {
-        if(product.quantity <= product.reorderLevel) count++;
-    });
-
-    return count;
+  return count;
 }
 
-function getOutOfStockNumber(){
-    let products = db.getProducts();
-    let count = 0;
+function getOutOfStockNumber() {
+  let products = db.getProducts();
+  let count = 0;
 
-    products.forEach(product => {
-        if(product.quantity === 0) count++;
-    });
+  products.forEach((product) => {
+    if (product.quantity === 0) count++;
+  });
 
-    return count;
+  return count;
 }
 
-function getInventoryValue(){
-    let products = db.getProducts();
-    let value = 0;
+function getInventoryValue() {
+  let products = db.getProducts();
+  let value = 0;
 
-    products.forEach(product => {
-        value += product.price * product.quantity;
-    });
+  products.forEach((product) => {
+    value += product.price * product.quantity;
+  });
 
-    return utils.formatCurrency(value);
+  return utils.formatCurrency(value);
 }
 
 productsNumber.textContent = db.getProducts().length;
