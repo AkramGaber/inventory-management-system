@@ -42,7 +42,7 @@ function renderProductOptions(supplierId = "") {
 
   if (!supplierId) {
     productSelect.innerHTML = `<option value="">Please select supplier first</option>`;
-    unitPriceElm.textContent = "$0.00";
+    unitPriceElm.textContent = "EGP 0.00";
     return;
   }
   // * Getting only the supplier's products for rendering:
@@ -56,10 +56,10 @@ function renderProductOptions(supplierId = "") {
       productSelect.insertAdjacentHTML("beforeend", optionHtml);
     });
     //* Getting first element's price since this is the first one rendered:
-    unitPriceElm.textContent = `$${supplierProducts[0].price}`;
+    unitPriceElm.textContent = `EGP ${supplierProducts[0].price}`;
   } else {
     productSelect.innerHTML = `<option value="">No products available for this supplier</option>`;
-    unitPriceElm.textContent = "$0.00";
+    unitPriceElm.textContent = "EGP 0.00";
   }
 }
 
@@ -85,7 +85,11 @@ function fetchUnitPrice(event) {
   const products = DB.getProducts();
   let product = products.find((product) => product.id === event.target.value);
 
-  unitPriceElm.textContent = `$${product.price}`;
+  if (product) {
+    unitPriceElm.textContent = utils.formatCurrency(product.price);
+  } else {
+    unitPriceElm.textContent = utils.formatCurrency(0);
+  }
 }
 
 //? Create chosen products table in the modal:
@@ -101,9 +105,15 @@ function renderChosenProducts() {
   const totalAmountElm = document.querySelector("#totalAmountRow");
   const totalPricesElm = document.querySelector("#totalPrices");
 
+  const rawPrice =
+    parseFloat(unitPriceElm.textContent.replace(/[^0-9.]/g, "")) || 0;
+  const qty = parseInt(productQuantityElm.value) || 1;
+  const rowTotal = rawPrice * qty;
+
   //* Check if there are no suppliers chosen:
   if (selectedProdValue !== "Please select supplier first") {
     //Show table and then create rows when the button is clicked:
+
     tableWrapper.classList.remove("hidden");
     const row = document.createElement("tr");
     // * This class is later used to check for the amount of rows to remove the whole table body if there was only one row existing and it got removed:
@@ -117,13 +127,13 @@ function renderChosenProducts() {
     cellQuantity.textContent = `${productQuantityElm.value}`;
 
     const cellPrice = document.createElement("td");
-    cellPrice.textContent = `${unitPriceElm.textContent}`;
+    cellPrice.textContent = utils.formatCurrency(rawPrice);
 
     const cellTotal = document.createElement("td");
 
-    const totalValue =
-      cellPrice.textContent.split("$")[1] * cellQuantity.textContent;
-    cellTotal.textContent = `$${totalValue}`;
+    // const totalValue =
+    //   cellPrice.textContent.split("$")[1] * cellQuantity.textContent;
+    cellTotal.textContent = utils.formatCurrency(rowTotal);
     cellTotal.classList.add("totalValues");
 
     const removeBtn = document.createElement("td");
@@ -149,10 +159,12 @@ function renderChosenProducts() {
     // * Calculating Grand total price:
     const calculateGrandTotal = () => {
       const totalValues = document.querySelectorAll(".totalValues");
+
       const totalSum = [...totalValues].reduce((acc, elm) => {
-        return acc + (parseFloat(elm.textContent.replace("$", "")) || 0);
+        const val = parseFloat(elm.textContent.replace(/[^0-9.]/g, "")) || 0;
+        return acc + val;
       }, 0);
-      totalPricesElm.textContent = `$${totalSum.toFixed(2)}`;
+      totalPricesElm.innerHTML = `<strong>${utils.formatCurrency(totalSum)}</strong>`;
     };
     calculateGrandTotal();
   }
