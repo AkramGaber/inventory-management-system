@@ -488,7 +488,7 @@ dialog {
 }
 
 dialog::backdrop {
-  background: var(--color-overlay);
+  /* background: var(--color-overlay); */
 }
 
 .dialog-header h5 {

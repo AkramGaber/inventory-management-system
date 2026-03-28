@@ -1,6 +1,13 @@
 import DB from "./db.js";
 import utils from "./utils.js";
-const { generateNextId, logAction, confirmDelete, ACTIONS } = utils;
+const {
+  formatCurrency,
+  showToast,
+  generateNextId,
+  logAction,
+  confirmDelete,
+  ACTIONS,
+} = utils;
 import { injectPageContent } from "./navbar.js";
 
 ///////
@@ -63,8 +70,8 @@ const populate = () => {
   });
   document.getElementById("low-stock").textContent = lowStock;
   document.getElementById("out-stock").textContent = outStock;
-  document.getElementById("total-value").textContent =
-    "$" + totVal.toLocaleString();
+  document.getElementById("total-value").textContent = formatCurrency(totVal);
+  // totVal.toLocaleString();
   //////////////////////
   let selectCat = document.getElementById("dialog-select-cat");
   let selectSupp = document.getElementById("dialog-select-supp");
@@ -102,7 +109,8 @@ document.querySelector(".add-prod-dialog").addEventListener("click", (e) => {
   let name = document.getElementById("dialog-prod-name");
   let sku = document.getElementById("dialog-sku");
   if (products.find((p) => p.sku === sku.value)) {
-    alert("sku already exits please choose a unique sku");
+    showToast("sku already exits please choose a unique sku", "error");
+    // alert("sku already exits please choose a unique sku");
     return;
   }
   let price = document.getElementById("dialog-price");
@@ -114,21 +122,24 @@ document.querySelector(".add-prod-dialog").addEventListener("click", (e) => {
   let reorder = document.getElementById("dialog-reorder");
 
   if (
-    Number(reorder.value) < 0 ||
-    Number(quantity.value) < 0 ||
-    Number(price.value) <= 0
-  ) {
-    alert("please enter valid numeric value");
-    return;
-  }
-  if (
     !name.value ||
     !sku.value ||
     !price.value ||
     category.value === "Select Category" ||
     supplier.value === "Select Supplier"
   ) {
-    alert("Please fill all fields");
+    showToast("Please fill all fields", "error");
+    // alert("Please fill all fields");
+    return;
+  }
+
+  if (
+    Number(reorder.value) < 0 ||
+    Number(quantity.value) < 0 ||
+    Number(price.value) <= 0
+  ) {
+    showToast("please enter valid numeric value", "error");
+    // alert("please enter valid numeric value");
     return;
   }
   let catId = getCategoryId(category.value);
@@ -292,7 +303,7 @@ document.querySelector("body").addEventListener("click", (e) => {
     document.getElementById("dialog-edit-price").value = product.price;
     editCat.value = getCategory(product.categoryId)?.name;
     editSupp.value = getSupplier(product.supplierId)?.name;
-    document.getElementById("dialog-quantity-edit").value = product.quantity;
+    document.getElementById("edit-current-qty").textContent = product.quantity;
     document.getElementById("dialog-reorder-edit").value = product.reorderLevel;
     editDialog.showModal();
     return;
@@ -318,18 +329,16 @@ document.querySelector(".edit-dialog").addEventListener("click", (e) => {
   let name = document.getElementById("dialog-edit-name").value;
   let sku = document.getElementById("dialog-edit-sku").value;
   let price = document.getElementById("dialog-edit-price").value;
-  let quantity = document.getElementById("dialog-quantity-edit").value;
+
   let reorder = document.getElementById("dialog-reorder-edit").value;
   let isSku = products.find((el) => el.sku === sku && el.id !== id);
 
   if (isSku) {
-    alert("sku must be unique");
+    showToast("sku must be unique", "error");
+    // alert("sku must be unique");
     return;
   }
-  if (Number(reorder) < 0 || Number(quantity) < 0 || Number(price) <= 0) {
-    alert("please enter valid numeric value");
-    return;
-  }
+
   if (
     !name ||
     !sku ||
@@ -337,7 +346,13 @@ document.querySelector(".edit-dialog").addEventListener("click", (e) => {
     editCat.value === "Select Category" ||
     editSupp.value === "Select Supplier"
   ) {
-    alert("Please fill all fields");
+    showToast("Please fill all fields", "error");
+    // alert("");
+    return;
+  }
+  if (Number(reorder) < 0 || Number(price) <= 0) {
+    showToast("please enter valid numeric value", "error");
+    // alert("please enter valid numeric value");
     return;
   }
 

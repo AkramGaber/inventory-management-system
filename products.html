@@ -19,33 +19,26 @@
     <script src="/assets/js/color-modes.js"></script>
     <link rel="stylesheet" href="/css/style.css" />
     <style>
-      /* Only page-specific styles that aren't in style.css */
       .istock,
       .istock:hover {
         background-color: #dcfce7;
         color: #15803d;
         font-weight: bold;
+        cursor: default;
       }
       .lstock,
       .lstock:hover {
         background-color: #fef3c7;
         color: #b45309;
         font-weight: bold;
+        cursor: default;
       }
       .ostock,
       .ostock:hover {
         background-color: #fee2e2;
         color: #b91c1c;
         font-weight: bold;
-      }
-      .upload-box {
-        border: 2px dashed #f97316;
-        border-radius: 12px;
-        padding: 30px;
-        text-align: center;
-        color: #f97316;
-        margin-bottom: 20px;
-        cursor: pointer;
+        cursor: default;
       }
     </style>
   </head>
@@ -181,13 +174,14 @@
         </div>
         <div class="row">
           <div class="col">
-            <label class="form-label">Quantity</label>
-            <input
-              type="number"
-              id="dialog-quantity-edit"
-              class="form-control"
-              value="0"
-            />
+            <label class="form-label text-muted">
+              Current Quantity:
+              <span id="edit-current-qty" class="fw-bold">—</span>
+            </label>
+            <p class="form-text">
+              To change quantity, use the
+              <a href="adjustments.html">Stock Adjustments</a> page.
+            </p>
           </div>
           <div class="col">
             <label class="form-label">Reorder Level</label>
@@ -208,9 +202,7 @@
       </div>
     </dialog>
 
-    <!-- Main Content -->
     <div id="injected" class="container-fluid p-4">
-      <!-- Page Header — same structure as orders.html -->
       <div
         class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4"
       >
@@ -223,7 +215,6 @@
         </button>
       </div>
 
-      <!-- Stat Cards — matches Bootstrap grid like orders page -->
       <div class="row g-3 mb-4">
         <div class="col-6 col-lg-3">
           <div class="card text-center p-3 h-100">
@@ -251,7 +242,6 @@
         </div>
       </div>
 
-      <!-- Search + Filters -->
       <div class="card mb-4">
         <div class="card-body">
           <div class="d-flex flex-wrap gap-2 align-items-center">
@@ -284,7 +274,6 @@
         </div>
       </div>
 
-      <!-- Table — same structure as orders.html -->
       <div class="card">
         <div class="card-body">
           <div class="table-responsive">
@@ -307,7 +296,6 @@
             </table>
           </div>
 
-          <!-- Pagination -->
           <div
             class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3"
           >
