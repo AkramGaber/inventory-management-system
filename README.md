@@ -10,7 +10,7 @@ A fully browser-based Inventory Management System built with vanilla JavaScript,
 4.**Ahmed Nasser**
 
 ---
-🔗 Live Demo: inventory-manage-sys.netlify.app
+🔗 Live Demo: [inventory-manage-sys.netlify.app](https://inventory-manage-sys.netlify.app/index.html)
 
 ## 📋 Table of Contents
 
