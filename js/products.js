@@ -261,27 +261,10 @@ const applyFilters = () => {
 
 //////
 filtCat.addEventListener("change", applyFilters);
-//   if (e.target.value === "all") {
-//     renderProducts(products);
-//     return;
-//   }
 
-//   filteredProducts = products.filter((prod) => {
-//     return getCategory(prod.categoryId).name === e.target.value;
-//   });
-//   renderProducts(filteredProducts);
-// });
 //////////////////////
 filtStat.addEventListener("change", applyFilters);
-//   if (e.target.value === "all") {
-//     renderProducts(products);
-//     return;
-//   }
-//   filteredProducts = products.filter((prod) => {
-//     return getProductStatus(prod) === e.target.value;
-//   });
-//   renderProducts(filteredProducts);
-// });
+
 //////////////////////////////////
 const renderPagination = (products) => {
   let totalPages = Math.ceil(products.length / itemsPerPage);
