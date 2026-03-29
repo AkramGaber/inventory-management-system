@@ -224,44 +224,64 @@ let renderProducts = (products) => {
 ///////////////////////
 const searchBox = document.querySelector(".search-input");
 searchBox.addEventListener("input", (e) => {
-  let arr = products;
-  if (filtCat.value && filtCat.value !== "all") {
-    arr = filteredProducts;
-  }
-  filteredProducts = arr.filter((prod) => {
-    if (
-      prod.sku.toLowerCase().includes(searchBox.value.toLowerCase()) ||
-      prod.name.toLowerCase().includes(searchBox.value.toLowerCase()) ||
-      getCategory(prod.categoryId).name.includes(searchBox.value.toLowerCase())
-    ) {
-      return prod;
-    }
+  const query = searchBox.value.toLowerCase();
+
+  const catVal = filtCat.value;
+  const statVal = filtStat.value;
+
+  filteredProducts = products.filter((prod) => {
+    const catMatch =
+      catVal === "all" || getCategory(prod.categoryId)?.name === catVal;
+    const statMatch = statVal === "all" || getProductStatus(prod) === statVal;
+    const searchMatch =
+      prod.sku.toLowerCase().includes(query) ||
+      prod.name.toLowerCase().includes(query) ||
+      getCategory(prod.categoryId)?.name?.toLowerCase().includes(query);
+    return catMatch && statMatch && searchMatch;
   });
+
+  currPage = 1;
   renderProducts(filteredProducts);
 });
 ////////////////////////
-filtCat.addEventListener("change", (e) => {
-  if (e.target.value === "all") {
-    renderProducts(products);
-    return;
-  }
+const applyFilters = () => {
+  const catVal = filtCat.value;
+  const statVal = filtStat.value;
 
   filteredProducts = products.filter((prod) => {
-    return getCategory(prod.categoryId).name === e.target.value;
+    const catMatch =
+      catVal === "all" || getCategory(prod.categoryId).name === catVal;
+    const statMatch = statVal === "all" || getProductStatus(prod) === statVal;
+    return catMatch && statMatch;
   });
+
+  currPage = 1;
   renderProducts(filteredProducts);
-});
+};
+
+//////
+filtCat.addEventListener("change", applyFilters);
+//   if (e.target.value === "all") {
+//     renderProducts(products);
+//     return;
+//   }
+
+//   filteredProducts = products.filter((prod) => {
+//     return getCategory(prod.categoryId).name === e.target.value;
+//   });
+//   renderProducts(filteredProducts);
+// });
 //////////////////////
-filtStat.addEventListener("change", (e) => {
-  if (e.target.value === "all") {
-    renderProducts(products);
-    return;
-  }
-  filteredProducts = products.filter((prod) => {
-    return getProductStatus(prod) === e.target.value;
-  });
-  renderProducts(filteredProducts);
-});
+filtStat.addEventListener("change", applyFilters);
+//   if (e.target.value === "all") {
+//     renderProducts(products);
+//     return;
+//   }
+//   filteredProducts = products.filter((prod) => {
+//     return getProductStatus(prod) === e.target.value;
+//   });
+//   renderProducts(filteredProducts);
+// });
 //////////////////////////////////
 const renderPagination = (products) => {
   let totalPages = Math.ceil(products.length / itemsPerPage);
