@@ -10,7 +10,9 @@ let cancelbtn = document.querySelector(".cancel-btn");
 let suppliersTable = document.querySelector("tbody");
 
 // ! Condition to make sure that data isn't being overridden by the seeding each page refresh, but rather check if there is data already or not:
-const existingSuppliers = db.getSuppliers();
+const existingSuppliers = db
+  .getSuppliers()
+  .filter((supplier) => !supplier.deleted);
 if (existingSuppliers.length === 0) {
   db.seed();
 }
@@ -59,8 +61,16 @@ window.addEventListener("load", () => {
   renderSuppliers(db.getSuppliers());
 });
 
-function validateSupplierForm(name, contact, email, phone, address) {
+function validateSupplierForm(name, contact, email, phone, address, id = null) {
   const errors = [];
+
+  const suppliers = db.getSuppliers().filter((supplier) => !supplier.deleted);
+  const isDuplicateEmail = suppliers.some(
+    (supplier) => supplier.email === email.trim() && supplier.id !== id,
+  );
+  const isDuplicatePhone = suppliers.some(
+    (supplier) => supplier.phone === phone.trim() && supplier.id !== id,
+  );
 
   if (!name.trim()) {
     errors.push("Supplier name is required.");
@@ -78,6 +88,8 @@ function validateSupplierForm(name, contact, email, phone, address) {
     errors.push("Email is required.");
   } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     errors.push("Email address is not valid.");
+  } else if (isDuplicateEmail) {
+    errors.push("A supplier with this email already exists");
   }
 
   if (!phone.trim()) {
@@ -86,6 +98,8 @@ function validateSupplierForm(name, contact, email, phone, address) {
     errors.push(
       "Phone number must be exactly 11 digits and contain no letters.",
     );
+  } else if (isDuplicatePhone) {
+    errors.push("A supplier with this phone number already exists");
   }
 
   if (!address.trim()) {
@@ -104,15 +118,22 @@ submitNewSupplier.addEventListener("click", () => {
   const phone = document.querySelector("#supplier-phone").value;
   const address = document.querySelector("#supplier-address").value;
 
-  const errors = validateSupplierForm(name, contact, email, phone, address);
-
-  if (errors.length > 0) {
-    console.log(errors);
-    utils.showToast(errors[0], "error");
-    return;
-  }
+  let errors;
 
   if (dialog.dataset.mode === "edit") {
+    errors = validateSupplierForm(
+      name,
+      contact,
+      email,
+      phone,
+      address,
+      dialog.dataset.editId,
+    );
+    if (errors.length > 0) {
+      console.log(errors);
+      utils.showToast(errors[0], "error");
+      return;
+    }
     db.updateSupplier(dialog.dataset.editId, {
       name,
       contact,
@@ -126,6 +147,12 @@ submitNewSupplier.addEventListener("click", () => {
       `Updated supplier: ${name}`,
     ); // if name was updated, do i put new or old name?
   } else {
+    errors = validateSupplierForm(name, contact, email, phone, address);
+    if (errors.length > 0) {
+      console.log(errors);
+      utils.showToast(errors[0], "error");
+      return;
+    }
     db.addSupplier({
       id: utils.generateNextId(db.getSuppliers(), "sup"),
       name,
