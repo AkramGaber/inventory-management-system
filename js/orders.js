@@ -128,7 +128,7 @@ function renderChosenProducts() {
     cellName.textContent = `${selectedProdValue}`;
 
     const cellQuantity = document.createElement("td");
-    cellQuantity.textContent = `${productQuantityElm.value}`;
+    cellQuantity.textContent = `${productQuantityElm.value}` || 1;
 
     const cellPrice = document.createElement("td");
     cellPrice.textContent = utils.formatCurrency(rawPrice);
